@@ -8,7 +8,7 @@
 import WebFoundation
 
 // It is more secure to just use swift dictionary, cause it will be not available for user
-public final class SessionStorage: @unchecked Sendable {
+@MainActor public final class SessionStorage {
     public static let shared = SessionStorage()
     
     /// Name of the element inside DOM
@@ -18,8 +18,8 @@ public final class SessionStorage: @unchecked Sendable {
     public let domElement: JSValue
     
     /// (key, oldValue, newValue) -> Void
-    private var changeListeners: [(String, JSValue, JSValue) -> Void] = []
-    private var clearListeners: [() -> Void] = []
+    private var changeListeners: [@MainActor (String, JSValue, JSValue) -> Void] = []
+    private var clearListeners: [@MainActor () -> Void] = []
     
     @State public private(set) var length: Int = 0
     
@@ -169,22 +169,22 @@ public final class SessionStorage: @unchecked Sendable {
     }
     
     /// Calls handler if something has been changed in the storage
-    public static func onChange(_ handler: @escaping (String, JSValue, JSValue) -> Void) {
+    public static func onChange(_ handler: @escaping @MainActor (String, JSValue, JSValue) -> Void) {
         shared.onChange(handler)
     }
     
     /// Calls handler if something has been changed in the storage
-    public func onChange(_ handler: @escaping (String, JSValue, JSValue) -> Void) {
+    public func onChange(_ handler: @escaping @MainActor (String, JSValue, JSValue) -> Void) {
         changeListeners.append(handler)
     }
     
     /// Calls handler if clear command was called or just last item was removed from the storage
-    public static func onClear(_ handler: @escaping () -> Void) {
+    public static func onClear(_ handler: @escaping @MainActor () -> Void) {
         shared.onClear(handler)
     }
     
     /// Calls handler if clear command was called or just last item was removed from the storage
-    public func onClear(_ handler: @escaping () -> Void) {
+    public func onClear(_ handler: @escaping @MainActor () -> Void) {
         clearListeners.append(handler)
     }
 }
