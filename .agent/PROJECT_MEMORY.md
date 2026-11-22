@@ -5,10 +5,20 @@ Durable, non-obvious current-state facts useful beyond immediate source and Git 
 ## Current Package Facts
 
 - The Swift package is named `web` and currently uses Swift tools version 6.1.
-- JavaScriptKit `0.17.0` is the sole declared external package dependency; `WebFoundation` is the target that directly declares its products.
+- JavaScriptKit `0.26.2` is the sole declared external package dependency; `WebFoundation` is the target that directly declares its products. `Package.swift` is the dependency-version authority; an ignored local `Package.resolved` may be stale.
 - `WebFoundation/Exports.swift` re-exports JavaScriptKit, so feature targets commonly access `JSValue`, `JSObject`, and `JSClosure` through `WebFoundation`.
 - Production targets are organized as core layers (`WebFoundation`, `Events`, `DOMEvents`, `DOM`, `CSS`, `Web`) plus focused Web API and worker targets.
-- The repository currently contains `WebTests` and `ServiceWorkerTests`; test coverage is not uniform across all API targets.
+- The repository currently contains `WebTests` and `ServiceWorkerTests`; current `Package.swift` declares only `WebTests`, so ServiceWorker test-source participation is not currently aligned with the manifest.
+- Production `Sources/**` currently contains 390 Swift files.
+- The browser/Wasm production path has no broad `Foundation` dependency. `Sources/Web/WebApp.swift` retains one native-only `import Foundation` guarded by `#if !arch(wasm32)`; it is excluded from the Wasm production closure.
+- Current source contains 78 direct `import FoundationEssentials` sites. `FoundationEssentials` remains allowed for concrete capabilities; the accepted full-DX size baseline intentionally preserves the current public conveniences rather than deleting them solely to collapse the Foundation runtime closure.
+
+## Canonical Development Environment
+
+- SwifWeb is built/tested in the Web DevContainer supplied by Swift Stream IDE; host macOS Swift/Xcode is not the project acceptance environment.
+- The current IDE Web DevContainer family uses `swiftstream/web-dev:noble`, backed by the Noble/Ubuntu 24.04 image line and generated Swift/Wasm toolchain environment variables.
+- DevContainer configuration is generated execution state and may evolve independently of the repository's stable architecture docs; validate it against the current IDE generator before a toolchain migration or acceptance run.
+- The maintainer-selected primary modernization toolchain is Swift 6.4; the current checked-out generated DevContainer state still reflects Swift 6.1 and must not be treated as the new acceptance baseline until M0 reconciles it.
 
 ## Durable Architectural Facts
 
@@ -20,6 +30,7 @@ Durable, non-obvious current-state facts useful beyond immediate source and Git 
 ## Maintenance Reality
 
 - The codebase spans many independently packaged Web API surfaces and contains legacy variation in style and wrapper completeness.
+- Source topology is intentionally not one-type-per-file: large homogeneous catalogs such as `CSS/CSSProperties.swift` (~21k lines) and `DOM/Elements.swift` (~3.3k lines) are existing compile-oriented project precedent; topology changes are measured rather than normalized aesthetically.
 - Current source and `Package.swift` remain the implementation truth. Stable docs describe boundaries and navigation; they do not certify that every wrapper is complete or fully spec-conformant.
 
 ## Scope Rule

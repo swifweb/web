@@ -14,6 +14,7 @@ Operational planning and review gate for new or materially changed browser API w
 - [ ] Existing owning target/type was searched before creating a model (`MODULE-002`).
 - [ ] `Package.swift` placement and each new dependency have a concrete need (`MODULE-001`, `MODULE-003`).
 - [ ] Shared interop vs feature-specific bridge behavior follows `FOUNDATION-003`–`FOUNDATION-005`.
+- [ ] Production implementation introduces no broad `Foundation` / `Foundation.*` dependency (`FOUNDATION-006`).
 - [ ] No duplicate or merely-similar cross-target type was introduced.
 
 ## API and Runtime
@@ -21,9 +22,17 @@ Operational planning and review gate for new or materially changed browser API w
 - [ ] Canonical wrapper behavior exists before optional ergonomics (`API-002`, `API-007`).
 - [ ] Types/options preserve raw values, omission/defaults, optionality, mutability, and unknown cases (`API-003`, `API-004`, `API-006`).
 - [ ] `undefined`, `null`, conversion failure, object identity, and method receiver are handled intentionally (`BRIDGE-001`, `BRIDGE-002`).
-- [ ] Promise/callback completion and error mapping are explicit (`BRIDGE-004`–`BRIDGE-006`).
-- [ ] Every retained closure/listener has a clear owner and release path (`BRIDGE-003`).
+- [ ] One-shot promise/asynchronous operations use an async/await-first Swift projection and preserve rejection/error semantics (`API-005`, `BRIDGE-004`).
+- [ ] No duplicate completion-handler alternative exists without explicit compatibility/semantic justification (`FORBID-010`).
+- [ ] Every retained callback/closure/listener is part of the actual ongoing semantic model and has a clear owner/release path (`BRIDGE-003`, `BRIDGE-005`).
+- [ ] Swift 6.4 isolation, Sendable, task lifetime, and cancellation are truthful (`CONC-001`–`CONC-008`).
 - [ ] Wasm and native behavior are honest and verified (`BRIDGE-007`).
+
+## Performance
+
+- [ ] Convenience overloads/builders/literals delegate to one canonical implementation (`API-007`, `PERF-005`).
+- [ ] Generic/overload/result-builder/source-file expansion has a justified compiler-cost profile (`PERF-003`–`PERF-006`).
+- [ ] Required clean/incremental compile and final Wasm-size evidence exists for material surface/structure changes (`PERF-001`, `PERF-002`, `PERF-009`).
 
 ## Verification and Delivery
 

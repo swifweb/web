@@ -20,13 +20,17 @@ When browser behavior depends on object identity or `this`, retain and call the 
 
 Every retained `JSClosure` has an explicit owner and release/invalidation path appropriate to the Web API. One-shot closures must not become unbounded retained state; long-lived listeners must remain alive until detach/invalidation.
 
-### BRIDGE-004 — Promise completion
+### BRIDGE-004 — Promise completion and async/await projection
 
-Promise adapters complete exactly once, preserve fulfillment/rejection distinction, and keep required closures alive through settlement. Async/await or callback convenience is additive to the underlying asynchronous semantics.
+Promise adapters complete exactly once, preserve fulfillment/rejection distinction, and keep required bridge state alive through settlement.
 
-### BRIDGE-005 — Callback contracts
+The preferred Swift projection for a one-shot promise operation is async/await. A duplicate completion-handler public API is not required and should normally be removed during modernization unless it represents distinct Web semantics or an explicit compatibility contract.
 
-Map callback argument positions, optionality, and invocation ordering from the actual API. Treat malformed/unexpected JavaScript values as explicit conversion/error cases rather than silently fabricating success values.
+### BRIDGE-005 — Callback and event contracts
+
+Where callbacks/listeners are the actual ongoing Web semantic model, map argument positions, optionality, invocation ordering, listener identity, and teardown from the actual API.
+
+Do not preserve callback-shaped Swift surface merely as an alternative spelling for a one-shot promise operation. Treat malformed/unexpected JavaScript values as explicit conversion/error cases rather than silently fabricating success values.
 
 ### BRIDGE-006 — Error fidelity
 
@@ -47,5 +51,7 @@ Check `JSClosure` capture cycles, listener removal identity, promise early-relea
 ## Related Owners
 
 - `FOUNDATION_RULES.md` — shared interop ownership
+- `CONCURRENCY.md` — Swift task/isolation/cancellation ownership
 - `EVENT_MODEL.md` — listener-specific lifecycle
 - `API_DESIGN_RULES.md` — public async/error surface
+- `PERFORMANCE.md` — bridge/convenience compile and Wasm cost

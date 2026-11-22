@@ -36,6 +36,24 @@ Reject retained `JSClosure`/listener collections with no usable cleanup strategy
 
 Reject docs/reviews that describe planned, partial, native-inert, or unverified behavior as currently complete standards support.
 
+### FORBID-009 — Broad Foundation dependency in the browser/Wasm path
+
+Reject new or retained browser/Wasm production `import Foundation` / `Foundation.*` use after the owning migration slice has a viable standards-correct replacement. A concretely justified native-only guard that is unreachable from `wasm32` is outside this Wasm-path prohibition. `FoundationEssentials` remains allowed under `FOUNDATION-006`.
+
+### FORBID-010 — Duplicate one-shot async API surface
+
+Reject adding or preserving equivalent completion-handler/callback overloads beside a canonical async/await API without a concrete compatibility or semantic reason.
+
+This does not prohibit event/listener callbacks, builders, state observation, or synchronous transforms where closures are the actual model.
+
+### FORBID-011 — Concurrency escape hatch as migration strategy
+
+Reject project-owned `@unchecked Sendable`, `nonisolated(unsafe)`, unsafe continuations, detached-task workarounds, or equivalent mechanisms added merely to silence Swift 6 diagnostics. Any retained escape hatch requires explicit boundary proof under `CONCURRENCY.md`.
+
+### FORBID-012 — Unmeasured structural performance regression
+
+Reject substantial target/dependency, source-file topology, overload/generic matrix, result-builder, or compatibility-surface expansion when required compile-time/Wasm evidence under `PERFORMANCE.md` is absent.
+
 ## Enforcement
 
 Any applicable forbidden pattern blocks patch acceptance. The review must cite the exact pattern and affected owner evidence; this document is not a substitute for inspecting the concrete code and Web semantics.

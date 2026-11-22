@@ -12,9 +12,11 @@ Before adding or materially changing a wrapper, identify the exact specification
 
 A browser-facing type/member maps to a real standard concept. Project-owned conveniences are allowed only when clearly named/scoped as SwifWeb facilities and not presented as standard API.
 
-### API-002 — Canonical surface first
+### API-002 — Canonical semantics first
 
-Keep the standard operation, state, and options recognizable. Implement or preserve the canonical mapping before adding builders, overloads, aliases, or async sugar.
+Keep the standard operation, state, and options recognizable. Implement or preserve one canonical semantic mapping before layering Swift-native builders, overloads, aliases, async/await projections, or shorthands.
+
+"Canonical" does not require preserving every JavaScript callback-shaped calling convention as a parallel Swift API when async/await expresses the same one-shot operation more naturally.
 
 ### API-003 — Semantic Swift types
 
@@ -24,21 +26,33 @@ Use a shared existing type only when it represents the same Web semantics. Typed
 
 Option wrappers preserve field names, omission vs explicit value, defaults, and mutual constraints. Do not eagerly materialize defaults when omission has different browser behavior.
 
-### API-005 — Async and errors
+### API-005 — Async/await first for one-shot asynchronous operations
 
-Callback, promise, throwing, and async surfaces preserve completion timing and failure semantics under `RUNTIME_BRIDGE.md`. Convenience adapters must not swallow rejection or invent synchronous guarantees.
+Promise-based and other one-shot asynchronous Web operations use throwing/non-throwing async Swift APIs as the preferred public convenience while preserving completion timing and failure semantics under `RUNTIME_BRIDGE.md`.
+
+Do not maintain an equivalent completion-handler overload by default. Retain callback/listener surfaces only when callbacks are themselves the ongoing Web semantic model or compatibility has an explicit reviewed requirement.
 
 ### API-006 — Mutability and identity
 
 Reflect whether the Web property is read-only, mutable, live, snapshot, or identity-sensitive. Do not expose a Swift stored value that can drift from a live JavaScript source.
 
-### API-007 — Additive ergonomics
+### API-007 — Dense but cheap Swift ergonomics
 
-Swift conveniences must delegate to the canonical behavior, remain narrow, and avoid new semantics. Do not rename a standard concept into framework vocabulary solely for fluency.
+Swift conveniences are an intentional product feature. Fluent modifiers, literal/static-member shorthand, default arguments, convenience initializers, variadics, typed options, and builders are encouraged when they make the API natural to Swift/iOS developers.
+
+Every convenience delegates to one canonical semantic implementation, must not create new Web semantics, and is reviewed for compile/Wasm cost under `PERFORMANCE.md`. Do not rename a standard concept into unrelated framework vocabulary solely for fluency.
 
 ### API-008 — Documentation and availability truth
 
 Document the standard reference, significant constraints, runtime availability, and deliberate incompleteness. Do not claim target/type existence as full API coverage.
+
+### API-009 — AsyncSequence only for real ongoing streams
+
+An ongoing event/source may gain an `AsyncSequence` projection when buffering, cancellation, detach identity, producer lifetime, and error/completion semantics are explicitly defined. Do not use a one-shot async function to model a long-lived event stream.
+
+### API-010 — API surface has a performance budget
+
+Public convenience density is valuable, but overload/generic/result-builder expansion is not free. Prefer the smallest implementation machinery that preserves excellent call sites, and measure substantial surface expansions under `PERFORMANCE.md`.
 
 ## Compliance
 

@@ -1,99 +1,105 @@
-# SwifWeb — Agent Governance
+# SwifWeb - Agent Governance
 
 ## Repository Identity
 
-SwifWeb is a Swift package for building browser applications and exposing Web-platform APIs to Swift. Its production surface consists of layered DOM, CSS, event, application-composition, worker, and focused Web API wrapper targets. JavaScriptKit is the current browser interoperability dependency.
+SwifWeb is a Swift package/framework for building browser applications and exposing Web-platform APIs to Swift. The SwiftPM package is named `web`; public library products are focused modules such as `WebFoundation`, `Events`, `DOM`, `CSS`, `Web`, and dedicated Web API modules. Canonical naming authority lives in `.agent/PRODUCT_IDENTITY.md`.
 
-SwifWeb is a Web framework, not a game runtime or an alternate browser model. Future API coverage is possible, but an API is not a current implementation fact until it exists in `Package.swift` and source.
+SwifWeb is wrapper-first and standards-aligned. Browser/Web-platform specifications are the semantic authority for browser-facing APIs. Swift ergonomics are additive and must not replace or silently redefine canonical Web behavior. SwifWeb-owned application composition in `Web` is framework behavior and must not be presented as a browser standard.
 
-## Physical Layout
-
-The repository root owns `AGENTS.md`, `.agent/`, `.artifacts/`, `Package.swift`, `Sources/`, and `Tests/`.
-
-- `Sources/<Target>/` contains SwiftPM production targets.
-- `Tests/<Target>Tests/` contains focused package tests.
-- `.agent/**` is the stable agent control plane.
-- `.artifacts/**` is disposable Git-ignored working memory for research, plans, tasks, reports, reviews, corrections, patches, and continuation context. It is never stable architecture authority.
+Architecture is frozen by default. Contract-changing architecture work requires explicit maintainer approval.
 
 ## Authority Hierarchy
 
-When documents conflict, higher authority wins:
+When stable documents conflict, higher authority wins. This hierarchy is for conflict resolution, not a preload list.
 
-1. `.agent/SYSTEM_RULES.md` — global invariants
-2. `.agent/WORKFLOW.md`, `.agent/DEVELOPMENT_ORCHESTRATION.md`, `.agent/ARTIFACTS_WORKFLOW.md`, and `.agent/COMMIT_RULES.md` — development, orchestration, artifact, and Git workflow
-3. `.agent/ARCH_INDEX.md` and the owning `.agent/architecture/*.md` chunk — architecture authority
-4. `.agent/STYLE_GUIDELINES.md` — SwifWeb-owned Swift conventions
-5. `.agent/PROJECT_MEMORY.md` and `.agent/SOURCE_MAP.md` — durable current-state and navigation facts
-6. `.agent/OPEN_DECISIONS.md` — unresolved choices only
-7. `.agent/TASKS.md`, `.agent/TODO.md`, `.agent/TECH_DEBT.md`, and `.agent/TASKS_ARCHIVE.md` — active work, retained ideas, verified debt, and compact history
-8. `.agent/CONTEXT_LOADING_RULES.md`, `.agent/PUBLIC_CONTENT_IDEAS.md`, `.agent/SKILL_INDEX.md`, `.agent/REFERENCE_PROJECTS.md`, `.agent/skills/*`, and `.agent/templates/*` — routing, lazy public-content capture, and operational guidance
+1. `.agent/SYSTEM_RULES.md` - global operational and engineering invariants.
+2. `.agent/WORKFLOW.md`, `.agent/DEVELOPMENT_ORCHESTRATION.md`, `.agent/PARALLEL_DEVELOPMENT.md` when linked worktrees are in scope, `.agent/ARTIFACTS_WORKFLOW.md`, and `.agent/COMMIT_RULES.md` - development, orchestration, worktree, artifact, and Git workflow.
+3. `.agent/PRODUCT_IDENTITY.md`, then `.agent/ARCH_INDEX.md` and the owning `.agent/architecture/*.md` files - naming, technical architecture, concurrency, performance, and architecture-ID authority.
+4. `.agent/ROADMAP.md` - maintainer-approved long-term modernization sequencing and milestone intent; it does not override architecture owners.
+5. `.agent/STYLE_GUIDELINES.md`, applicable focused policies, checklists, and skills - implementation conventions inside architecture boundaries.
+6. `.agent/PROJECT_MEMORY.md` and `.agent/SOURCE_MAP.md` - durable current-state and navigation facts.
+7. `.agent/OPEN_DECISIONS.md` - unresolved architecture choices only.
+8. `.agent/TASKS.md`, `.agent/TODO.md`, `.agent/TECH_DEBT.md`, and `.agent/TASKS_ARCHIVE.md` - active work, retained future work, verified debt, and compact history.
+9. `.agent/CONTEXT_LOADING_RULES.md`, `.agent/CONTEXT_BUDGET.md`, `.agent/PUBLIC_CONTENT_IDEAS.md`, `.agent/SKILL_INDEX.md`, `.agent/REFERENCE_PROJECTS.md`, `.agent/TEMPLATE_INDEX.md`, skills, and templates - progressive routing and focused operational guidance.
 
-Architecture owners govern Web semantics, target ownership, and bridge boundaries. Style guidance applies only within those boundaries. Skills and templates are procedures, not permission to override owners.
+`.artifacts/**` is disposable Git-ignored working memory and never stable authority.
 
-## Mandatory Workflow
+Architecture owners win on Web semantics, module ownership, bridge behavior, and application boundaries. Link to owners instead of duplicating full contracts in routers or workflow docs.
 
-Use **PLAN → IMPLEMENT → AUDIT**.
+## Mandatory Development Workflow
 
-- Non-trivial work requires a written reviewed plan before mutation.
-- Prefer the smallest spec-backed implementation that preserves current target boundaries.
-- If implementation disproves a material assumption, stop that path and re-plan.
-- Verification must be proportional to risk and include actual diff/Git-scope inspection.
+Use **PLAN -> IMPLEMENT -> AUDIT**.
 
-### Mandatory Iterative-Development Routing
+- Non-trivial work requires current-repository research and a reviewed plan before production mutation.
+- Use `.agent/DEVELOPMENT_PHASES.md` for SwifWeb-specific phase mechanics.
+- For non-trivial iterative LLM-assisted work, load `.agent/DEVELOPMENT_ORCHESTRATION.md` and `.agent/ARTIFACTS_WORKFLOW.md`.
+- Large or cognitively dense implementation/correction work is decomposed into numbered surgical task files; detailed mechanics live in those files and the executor receives one short coordinator prompt.
+- Executor reports, builds, tests, and browser/runtime checks are evidence, never proof. Independently inspect actual source, diff, Git state, and relevant architecture owners.
+- If a materially reviewed assumption fails during implementation, stop that path and re-plan instead of silently widening scope.
+- Staging, commit, and push are separate explicit Git gates governed by `.agent/COMMIT_RULES.md`.
 
-For substantial iterative LLM-assisted work, load `.agent/DEVELOPMENT_ORCHESTRATION.md` and `.agent/ARTIFACTS_WORKFLOW.md`.
+## SwifWeb Engineering Routing
 
-- Externalize research, implementation planning, plan audit, task contracts, execution evidence, reviews, corrections, and continuation context under `.artifacts/**`.
-- Large implementation or correction work is decomposed into numbered surgical task files; the executor receives one short generic `COORDINATOR_PROMPT.md` and runs already-approved tasks autonomously in order.
-- If `.artifacts/**` is missing, reconstruct current context from stable docs, Git, actual source, and current maintainer instruction rather than guessing lost transient state.
-- Executor reports are evidence, never proof; independently audit actual source, diff, verification evidence, and Git afterward.
+For source/API work:
 
-Detailed mechanics belong in the two operational owners above, not in this router.
+1. Use `.agent/ARCH_INDEX.md` to select **one primary architecture owner**.
+2. Add at most two supporting architecture owners only when the task genuinely crosses their boundaries.
+3. Inspect analogous current SwifWeb source before inventing a new abstraction.
+4. For browser-facing APIs, confirm current primary Web-standard semantics before finalizing public behavior when those semantics are material.
+5. Preserve target ownership and dependency truth from `Package.swift`.
+6. Keep shared JavaScript interop policy in `WebFoundation`; API-specific calls may remain in feature targets when that is the natural owner.
+7. Preserve JavaScript value/object/closure/promise/callback/event lifetime and receiver semantics explicitly.
+8. Follow `architecture/CONCURRENCY.md` for Swift 6.4 strict-concurrency ownership and async/await design.
+9. Follow `architecture/PERFORMANCE.md` for compile-time, source-topology, dependency-cost, and `.wasm` size decisions.
+10. Keep wasm/native behavior truthful and separate.
+
+Do not introduce speculative universal abstraction layers, alternate browser models, or unrelated runtime paradigms merely for symmetry.
 
 ## Mandatory Context Budget
 
-1. Start with this file.
-2. Load `.agent/SYSTEM_RULES.md` and `.agent/ARCH_INDEX.md`.
-3. Use `ARCH_INDEX.md` to select **1 primary architecture chunk**.
-4. Load **at most 2 supporting architecture chunks** when the task genuinely crosses their boundaries.
-5. Load `.agent/STYLE_GUIDELINES.md` for every Swift production or test edit.
-6. Use `.agent/SKILL_INDEX.md` to load **at most 1 operational skill** by default.
-7. Use `.agent/SOURCE_MAP.md` before broad source discovery and inspect the smallest relevant source subset.
+Normal work:
 
-`DEVELOPMENT_ORCHESTRATION.md` and `ARTIFACTS_WORKFLOW.md` are operational workflow owners and do not consume architecture-chunk slots. Cross-cutting architecture or documentation audits may deliberately exceed the normal architecture budget. Full rules live in `.agent/CONTEXT_LOADING_RULES.md`.
+- starts here;
+- uses `ARCH_INDEX.md` to select one primary architecture owner;
+- keeps at most three active architecture owners by default: one primary plus at most two supporting owners;
+- loads at most one operational skill by default;
+- uses `SOURCE_MAP.md` only when source ownership/location is not already obvious;
+- treats `PROJECT_MEMORY.md`, task/debt/history files, parallel-worktree rules, public-content docs, and `.artifacts/**` as lazy context;
+- inspects the smallest relevant source subset and stops loading at decision-complete context.
 
-`PUBLIC_CONTENT_IDEAS.md` and its thematic shards are durable but lazy communication context. They are not part of ordinary development loading and do not consume architecture-chunk slots.
-
-## Web-Semantics Guardrails
-
-- Do not introduce ECS, simulation loops, gameplay abstractions, or game-runtime terminology.
-- Do not redesign browser behavior or replace canonical Web semantics with project-local semantics.
-- Do not invent public API abstractions without a real Web specification or an explicitly project-owned application-layer need.
-- Swift ergonomics are additive; they must not erase the canonical behavior they wrap.
-- Preserve JavaScript value, promise, callback, and event lifetime semantics at the bridge boundary.
-
-Detailed enforceable rules are owned by the architecture IDs routed in `.agent/ARCH_INDEX.md`.
+Operational orchestration/artifact docs do not consume architecture-doc slots, but they are not automatic startup reads. Full rules: `.agent/CONTEXT_LOADING_RULES.md` and `.agent/CONTEXT_BUDGET.md`.
 
 ## Documentation Self-Maintenance
 
-- Each architecture ID has exactly one owner. Link to the owner instead of duplicating the full rule.
-- When ownership, routing, durable facts, source locations, task state, decisions, or verified debt change, update only the affected stable docs in the same task.
-- Keep plans, command output, debugging diaries, external-reference provenance, and patch evidence in `.artifacts/**`.
-- After meaningful work, perform the cheap public-content capture check owned by `.agent/PUBLIC_CONTENT_IDEAS.md` from information already in context. If the result is negative, do not open the bank. If positive, open only the router plus the relevant thematic shard and append the smallest useful candidate material.
-- Stable SwifWeb docs must be self-contained and must not require a sibling checkout or machine-local absolute path.
+- Stable docs must match current implementation and reviewed architecture.
+- Architecture IDs have exactly one authoritative owner; cite instead of restating alternate full rules.
+- Update only docs whose owned durable fact actually changed.
+- Keep transient execution history, local tool IDs, temporary logs, external research provenance, and task-specific evidence in `.artifacts/**`.
+- If `.artifacts/**` disappears, reconstruct current context from stable docs + Git + actual source; never invent lost evidence.
+- Stable docs must remain portable and must not depend on a sibling checkout or machine-local absolute path.
+
+After meaningful research/design/implementation/correction/audit, perform the lazy capture check owned by `.agent/PUBLIC_CONTENT_IDEAS.md`. Open the bank only after a positive check or for explicit public-content work.
 
 ## Git Safety
 
-Follow `.agent/COMMIT_RULES.md`. Preserve unrelated user work. Never stage, unstage, commit, amend, reset, clean, stash, restore, push, or rewrite history unless the user's request explicitly authorizes that exact operation and scope.
+Follow `.agent/COMMIT_RULES.md`.
 
-## Task and Decision State
+Preserve unrelated staged, unstaged, and untracked user work. Never stage, unstage, commit, amend, reset, restore, clean, stash, rebase/merge, push, or rewrite history unless the maintainer explicitly authorizes that exact operation and scope.
 
-- `TASKS.md` contains active, approved, executable work only.
-- `OPEN_DECISIONS.md` contains genuinely unresolved architecture choices, never settled rules.
-- `TODO.md` contains retained low-priority future ideas, not implementation permission.
-- `TECH_DEBT.md` contains verified current debt with evidence and a resolution path.
-- `TASKS_ARCHIVE.md` contains only compact completed outcomes useful to future agents.
+`.artifacts/**` must remain ignored and must never be staged or committed.
 
-## External Dependencies and Evidence
+## Task / Durable State
 
-Route dependency inspection and comparison with external repositories through `.agent/REFERENCE_PROJECTS.md`. Stable documentation may name real SwifWeb dependencies and Web standards, but must not persist machine-local checkout paths or instructions that require an evidence repository to remain available.
+- `ROADMAP.md` owns maintainer-approved long-term sequencing and milestone intent.
+- `TASKS.md` owns active maintainer-approved executable work.
+- `TASKS_ARCHIVE.md` owns compact completed-task history worth retaining.
+- `PROJECT_MEMORY.md` owns durable non-obvious current facts.
+- `OPEN_DECISIONS.md` owns genuinely unresolved architecture choices.
+- `TODO.md` owns retained low-priority future ideas.
+- `TECH_DEBT.md` owns verified stable debt.
+
+Do not use `.artifacts/NEW_CHAT.md` as permanent project memory. It is transient continuation context only.
+
+## External Standards and Dependencies
+
+Route current Web-standard, JavaScriptKit, and external-repository evidence through `.agent/REFERENCE_PROJECTS.md`. Current primary standards and actual dependency configuration outrank stale prose or remembered API behavior.

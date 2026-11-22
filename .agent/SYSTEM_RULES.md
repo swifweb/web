@@ -1,48 +1,31 @@
 # System Rules
 
-Global invariants for SwifWeb development.
+Non-negotiable operational and engineering rules for SwifWeb agent work.
 
-## Planning and Evidence
-
-- Every non-trivial change requires a written plan before implementation.
-- Stable documentation reflects verified implementation state or reviewed architecture, not temporary history.
-- Planned APIs and targets must never be described as already implemented.
-- Transient plans, command output, patch captures, and review evidence belong in `.artifacts/**`.
-
-## Single Authority Per Rule
-
-- Every architecture boundary ID has exactly one authoritative owner chunk.
-- Routers, checklists, skills, and overviews cite owners instead of becoming alternate rule authorities.
-- `ARCH_INDEX.md` is the authoritative owner and task-routing map.
-
-## Spec-Backed Web Semantics
-
-- Browser-facing wrappers map to real Web-platform concepts and preserve their observable semantics.
-- Swift conveniences remain additive and cannot replace canonical behavior.
-- Project-owned application composition may add framework behavior only inside the boundary owned by `ARCHITECTURE.md`; it must not be presented as a browser standard.
-- Naming and behavior claims require source, specification, or reviewed architecture evidence.
-
-## Ownership and Dependencies
-
-- A Web concept has one natural module owner; do not create duplicate models across targets.
-- Target dependencies follow `Package.swift` and the boundaries owned by `MODULES.md`.
-- Shared bridge policy belongs to `WebFoundation`; feature targets may perform API-specific JavaScript calls through that dependency but must not fork shared conversion or lifetime rules.
-- Cross-API dependencies require a concrete platform or reuse need, not convenience alone.
-
-## Vertical, Non-Speculative Implementation
-
-- Prefer a narrow real wrapper or behavior over a speculative universal abstraction.
-- Reuse proven local patterns only after confirming they match the relevant Web specification.
-- Do not prebuild protocol, factory, repository, or generic wrapper hierarchies for hypothetical future APIs.
-- If implementation proves a reviewed assumption materially wrong, stop and re-plan instead of layering workarounds over it.
-
-## Documentation Self-Maintenance
-
-- Update stable documentation when owned rules, routing, durable facts, source locations, decisions, debt, or task state actually change.
-- Self-maintenance is targeted, not ceremonial; do not touch unrelated docs to satisfy a generic checklist.
-- Documentation audits verify links, routing, unique ID ownership, and current-vs-planned truth.
-- New owner chunks and structured tasks use the compact Markdown templates when applicable.
-
-## Cross-Cutting Review Hazards
-
-When relevant, explicitly check for duplicated authority, browser-semantic drift, hidden cross-target coupling, JavaScript closure/value lifetime leaks, promise error loss, event-listener identity mistakes, incorrect wasm/native behavior, and generated string output that diverges from Web syntax.
+1. Architecture is frozen by default. Contract-changing architecture work requires explicit maintainer approval.
+2. Use the `PLAN -> IMPLEMENT -> AUDIT` development cycle; staging, commit, and push are separate explicit Git gates.
+3. Browser-facing APIs preserve canonical Web-platform semantics; Swift conveniences are additive.
+4. Planned APIs, products, targets, and support claims must never be described as already implemented.
+5. `Package.swift` is the current package/product/target/dependency truth.
+6. Every architecture boundary ID has exactly one authoritative owner routed by `ARCH_INDEX.md`.
+7. Shared JavaScript interop policy belongs to `WebFoundation`; feature targets may perform API-specific JavaScript calls through that dependency but must not fork shared conversion/lifetime rules.
+8. JavaScript value/object/closure/promise/callback/event lifetime, identity, receiver, error, undefined/null, and cleanup semantics must remain explicit and auditable.
+9. wasm/browser and native fallback behavior must not be conflated or overclaimed.
+10. Existing SwifWeb patterns are implementation evidence, not automatic semantic authority. Reuse them only after confirming they match the relevant architecture owner and Web specification.
+11. Prefer the smallest real, standards-backed wrapper/behavior over speculative protocol/factory/repository/generic-wrapper hierarchies.
+12. A new engineering approach, coordination model, runtime lifecycle mechanism, or architecture abstraction requires a written proposal and explicit maintainer approval.
+13. If implementation disproves a material reviewed assumption, stop that path and re-plan instead of layering compensating workarounds over it.
+14. Synchronize only affected durable documentation before closing a task; do not touch unrelated docs by checklist habit.
+15. Preserve unrelated staged, unstaged, and untracked user work. Follow `COMMIT_RULES.md` for every Git mutation.
+16. Documentation-only tasks must not edit Swift production/test/package/project source unless the maintainer explicitly expands scope.
+17. `.artifacts/**` is disposable Git-ignored working memory. It may be created/updated during work but must never be staged or committed.
+18. For non-trivial iterative LLM-assisted work, follow `DEVELOPMENT_ORCHESTRATION.md` and `ARTIFACTS_WORKFLOW.md`; large/cognitively dense implementation or correction work is decomposed into numbered surgical tasks.
+19. Any local prompt that creates disposable build/temp output must obey the Mandatory End-of-Prompt Build / Temp Cleanup contract in `ARTIFACTS_WORKFLOW.md` before declaring completion.
+20. Executor reports, green tests/builds, and browser/runtime checks are evidence, not architecture proof. Independently inspect actual source/diff/Git and relevant owners before acceptance.
+21. `PUBLIC_CONTENT_IDEAS.md` and its shards are lazy communication context, not normal development context.
+22. SwifWeb build/test/browser validation is DevContainer-authoritative. Host macOS Swift/Xcode execution is not acceptance evidence for this project. Use the current Web DevContainer contract generated by Swift Stream IDE and the `swiftstream/web-dev:noble` image family; if the local generated `.devcontainer/**` is stale, refresh the environment contract before using build results as project evidence.
+23. Swift 6.4 is the primary development/migration toolchain. New and migrated production code targets full Swift 6 strict-concurrency correctness under `architecture/CONCURRENCY.md`.
+24. Promise/one-shot asynchronous Web APIs are async/await-first in Swift. Do not maintain duplicate completion-handler alternatives by default; closures remain where they are the actual event/builder/observation/transform semantic model.
+25. The browser/Wasm production path must not depend on the broad `Foundation` module. A native-only guarded import is acceptable only when it remains unreachable from `wasm32` and serves a concrete native fallback need. `FoundationEssentials` is allowed only for concrete required capabilities.
+26. Clean/incremental compile time and final `.wasm` size are product metrics governed by `architecture/PERFORMANCE.md`; substantial source/API/dependency changes must not ignore them.
+27. Swift-native convenience density is intentional. Prefer cheap fluent/shorthand projections over one canonical standards-correct implementation rather than reducing API ergonomics solely to minimize declaration count.
