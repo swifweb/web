@@ -1,0 +1,72 @@
+{
+	"name": "swiftstream",
+	"build": {
+		"dockerfile": "Dockerfile",
+		"args": {}
+	},
+	"containerEnv": {
+		"S_MODE": "WEB",
+		"S_TOOLCHAIN_URL_X86": "https://download.swift.org/swift-6.4.3-release/ubuntu2404/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-ubuntu24.04.tar.gz",
+		"S_TOOLCHAIN_URL_ARM": "https://download.swift.org/swift-6.4.3-release/ubuntu2404-aarch64/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE-ubuntu24.04-aarch64.tar.gz",
+		"S_VERSION_MAJOR": "6",
+		"S_VERSION_MINOR": "4",
+		"S_VERSION_PATCH": "3",
+		"S_NGINX_CRAWLERS": "ahrefsbot|applebot|baiduspider|bingbot|developers.google.com|discordbot|duckduckbot|exabot|facebookexternalhit|gigabot|googlebot|ia_archiver|linkedinbot|mj12bot|pinterestbot|rogerbot|semrushbot|seznambot|skypeuripreview|slackbot|slurp|sogou|telegrambot|twitterbot|whatsapp|yahoo|yandex|yeti|yodaobot",
+		"S_ARTIFACT_WASI_URL": "https://download.swift.org/swift-6.4.3-release/wasm-sdk/swift-6.4.3-RELEASE/swift-6.4.3-RELEASE_wasm.artifactbundle.tar.gz"
+	},
+	"appPort": [
+		"7700:443",
+		"8800:444",
+		"9900:3080"
+	],
+	"otherPortsAttributes": {
+		"onAutoForward": "ignore"
+	},
+	"postStartCommand": "cmd.sh",
+	"waitFor": "postStartCommand",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"swiftstream.swiftstream",
+				"swiftlang.swift-vscode",
+				"mateocerquetella.xcode-12-theme",
+				"ms-vscode.wasm-dwarf-debugging"
+			],
+			"settings": {
+				"extensions.ignoreRecommendations": true,
+				"remote.autoForwardPorts": false,
+				"swift.path": "/swift/toolchains/6.4.3-RELEASE/usr/bin",
+				"lldb.library": "/swift/toolchains/6.4.3-RELEASE/usr/lib/liblldb.so",
+				"lldb.launch.expressions": "native",
+				"swift.autoGenerateLaunchConfigurations": true,
+				"swift.backgroundCompilation": false,
+				"swift.disableAutoResolve": true,
+				"swift.showCreateSwiftProjectInWelcomePage": false,
+				"editor.semanticHighlighting.enabled": true
+			}
+		}
+	},
+	"capAdd": [
+		"SYS_PTRACE"
+	],
+	"securityOpt": [
+		"seccomp=unconfined"
+	],
+	"mounts": [
+		{
+			"source": "${localWorkspaceFolderBasename}-swiftbuild",
+			"target": "${containerWorkspaceFolder}/.build",
+			"type": "volume"
+		},
+		{
+			"source": "swift-toolchains",
+			"target": "/swift/toolchains",
+			"type": "volume"
+		},
+		{
+			"source": "swift-sdks",
+			"target": "/swift/sdks",
+			"type": "volume"
+		}
+	]
+}
