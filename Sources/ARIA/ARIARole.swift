@@ -5,8 +5,6 @@
 //  Created by Mihael Isaev on 04.12.2022.
 //
 
-import Web
-
 public struct ARIARoleType {
     let value: String
     
@@ -173,6 +171,7 @@ public struct ARIARoleType {
     
     /// The separator role indicates the element is a divider that separates and distinguishes sections
     /// of content or groups of menuitems. The implicit ARIA role the native thematic break `<hr>` element is separator.
+    /// When focusable, the same role acts as a widget; otherwise it remains a structural separator.
     ///
     /// (use `<hr>` if it doesn't have focus)
     ///
@@ -292,13 +291,6 @@ public struct ARIARoleType {
     ///
     /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/searchbox_role)
     public static var searchBox: ARIARoleType { .init(value: "searchbox") }
-    
-    /// <#T##Result#>
-    ///
-    /// (when focusable)
-    ///
-    /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/separator_role)
-    public static var separator: ARIARoleType { .init(value: "separator") }
     
     /// <#T##Result#>
     ///
