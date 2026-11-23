@@ -50,7 +50,7 @@ For source/API work:
 6. Keep shared JavaScript interop policy in `WebFoundation`; API-specific calls may remain in feature targets when that is the natural owner.
 7. Preserve JavaScript value/object/closure/promise/callback/event lifetime and receiver semantics explicitly.
 8. Follow `architecture/CONCURRENCY.md` for Swift 6.4 strict-concurrency ownership and async/await design.
-9. Follow `architecture/PERFORMANCE.md` for compile-time, source-topology, dependency-cost, and `.wasm` size decisions.
+9. Follow `architecture/PERFORMANCE.md` for source-topology, dependency-cost, structural-efficiency, and `.wasm` size decisions.
 10. Keep wasm/native behavior truthful and separate.
 
 Do not introduce speculative universal abstraction layers, alternate browser models, or unrelated runtime paradigms merely for symmetry.

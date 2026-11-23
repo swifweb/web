@@ -122,18 +122,18 @@ Prefer small standards-correct project implementations over pulling broad Founda
 - Keep JavaScript bridge policy centralized in `WebFoundation`; feature APIs remain in their natural target.
 - Keep canonical browser behavior available and recognizable beneath convenience layers.
 
-## Source Topology and Compile-Time Style
+## Source Topology
 
 SwifWeb does **not** use a one-type-per-file rule.
 
-Source layout is allowed to optimize compiler behavior.
+Source layout should preserve coherent ownership, practical navigation, and maintainable API families.
 
-- Keep large homogeneous declaration/API catalogs together when that improves compile time and semantic navigation.
+- Keep large homogeneous declaration/API catalogs together when that improves semantic navigation and avoids needless fragmentation.
 - Existing examples such as `CSSProperties.swift` and `DOM/Elements.swift` are valid precedent.
 - Do not split a coherent 10k+ line generated-like/declarative catalog merely because a generic Swift style guide prefers small files.
-- Review families of tiny near-identical files for consolidation when file-count overhead is measurable.
+- Review families of tiny near-identical files for consolidation when fragmentation does not improve ownership or navigation.
 - Do not merge unrelated semantic owners solely to reduce file count.
-- A source topology change that may affect compilation follows `architecture/PERFORMANCE.md` and requires before/after evidence.
+- A source topology change follows `architecture/PERFORMANCE.md` when it materially changes ownership, dependency shape, or Wasm output.
 
 ## Generic / Builder Discipline
 
@@ -166,7 +166,7 @@ Swift generics and result builders are valuable UX tools but can be expensive to
 
 ## Comments and Documentation
 
-- Comments explain non-obvious Web semantics, ownership, lifetime, compiler/performance tricks, compatibility, or deliberate source topology.
+- Comments explain non-obvious Web semantics, ownership, lifetime, compiler workarounds, compatibility, size/structure tradeoffs, or deliberate source topology.
 - Do not narrate obvious syntax.
 - Keep historical migration diaries out of source comments.
 - Public Web wrappers should reference the current primary specification when practical; MDN may supplement developer-facing explanation.

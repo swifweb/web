@@ -4,7 +4,7 @@ Durable, non-obvious current-state facts useful beyond immediate source and Git 
 
 ## Current Package Facts
 
-- The Swift package is named `web` and currently uses Swift tools version 6.1.
+- The Swift package is named `web` and currently uses Swift tools version 6.4.
 - JavaScriptKit `0.26.2` is the sole declared external package dependency; `WebFoundation` is the target that directly declares its products. `Package.swift` is the dependency-version authority; an ignored local `Package.resolved` may be stale.
 - `WebFoundation/Exports.swift` re-exports JavaScriptKit, so feature targets commonly access `JSValue`, `JSObject`, and `JSClosure` through `WebFoundation`.
 - Production targets are organized as core layers (`WebFoundation`, `Events`, `DOMEvents`, `DOM`, `CSS`, `Web`) plus focused Web API and worker targets.
@@ -18,7 +18,7 @@ Durable, non-obvious current-state facts useful beyond immediate source and Git 
 - SwifWeb is built/tested in the Web DevContainer supplied by Swift Stream IDE; host macOS Swift/Xcode is not the project acceptance environment.
 - The current IDE Web DevContainer family uses `swiftstream/web-dev:noble`, backed by the Noble/Ubuntu 24.04 image line and generated Swift/Wasm toolchain environment variables.
 - DevContainer configuration is generated execution state and may evolve independently of the repository's stable architecture docs; validate it against the current IDE generator before a toolchain migration or acceptance run.
-- The maintainer-selected primary modernization toolchain is Swift 6.4; the current checked-out generated DevContainer state still reflects Swift 6.1 and must not be treated as the new acceptance baseline until M0 reconciles it.
+- The maintainer-selected primary modernization toolchain is Swift 6.4. M0 closed CLEAN on 2026-11-23 with the checked-out canonical DevContainer aligned to Swift 6.4.3 and the official `swift-6.4.3-RELEASE_wasm` SDK; accepted evidence includes a clean native package build, WebTests 4/4, representative Web/Worker/SharedWorker Wasm target builds, and the full-DX Wasm-size baseline.
 
 ## Durable Architectural Facts
 
@@ -30,7 +30,7 @@ Durable, non-obvious current-state facts useful beyond immediate source and Git 
 ## Maintenance Reality
 
 - The codebase spans many independently packaged Web API surfaces and contains legacy variation in style and wrapper completeness.
-- Source topology is intentionally not one-type-per-file: large homogeneous catalogs such as `CSS/CSSProperties.swift` (~21k lines) and `DOM/Elements.swift` (~3.3k lines) are existing compile-oriented project precedent; topology changes are measured rather than normalized aesthetically.
+- Source topology is intentionally not one-type-per-file: large homogeneous catalogs such as `CSS/CSSProperties.swift` (~21k lines) and `DOM/Elements.swift` (~3.3k lines) are established project precedent; topology changes are driven by coherent ownership, navigation, dependency shape, structural efficiency, and relevant Wasm-size evidence rather than normalized aesthetically.
 - Current source and `Package.swift` remain the implementation truth. Stable docs describe boundaries and navigation; they do not certify that every wrapper is complete or fully spec-conformant.
 
 ## Scope Rule

@@ -69,4 +69,4 @@ The modernization target is zero project-owned unchecked concurrency escape hatc
 - `RUNTIME_BRIDGE.md` — JavaScript value/object/closure/promise runtime semantics
 - `EVENT_MODEL.md` — event/listener lifetime and detach semantics
 - `DOM_MODEL.md` — DOM ownership
-- `PERFORMANCE.md` — concurrency design impact on compile/Wasm/runtime cost
+- `PERFORMANCE.md` — concurrency design impact on Wasm size, dependency shape, and structural efficiency

@@ -33,7 +33,7 @@ Formal review findings should cite the relevant SwifWeb architecture IDs when ap
 6. **Foundation / Performance Validation**
    - production source remains free of broad `Foundation` / `Foundation.*` dependencies;
    - check `PERF-*` for source topology, target/dependency, generic/overload, builder, or material API-surface changes;
-   - required clean/incremental compile and Wasm-size evidence is present for performance-triggering work.
+   - required Wasm-size/dependency/topology evidence is present for performance-triggering work.
 
 7. **Event / DOM / CSS Validation**
    - check only the impacted focused owner;
@@ -63,7 +63,7 @@ Reject:
 - removal of still-valid source comments;
 - convenience abstractions that obscure the canonical Web operation;
 - package dependency changes made solely to avoid a small local implementation;
-- one-type-per-file splitting or broad file consolidation performed without semantic ownership and performance evidence;
+- one-type-per-file splitting or broad file consolidation performed without semantic ownership and structural evidence;
 - completion-handler compatibility layers added beside async/await with no explicit compatibility requirement.
 
 ## Rejection Triggers
@@ -80,7 +80,7 @@ Reject a patch if it introduces or leaves unresolved:
 - Swift 6.4 strict-concurrency ownership defects or unjustified unchecked/unsafe escape hatches;
 - broad `Foundation` production dependency;
 - redundant one-shot async callback/completion surface;
-- required performance evidence missing for a `PERF-*` trigger;
+- required Wasm-size/dependency/topology evidence missing for a `PERF-*` trigger;
 - unapproved new architecture/engineering approach;
 - insufficient validation for the changed observable behavior;
 - unsynchronized durable docs when a durable fact actually changed;

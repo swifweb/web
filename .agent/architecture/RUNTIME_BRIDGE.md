@@ -54,4 +54,4 @@ Check `JSClosure` capture cycles, listener removal identity, promise early-relea
 - `CONCURRENCY.md` — Swift task/isolation/cancellation ownership
 - `EVENT_MODEL.md` — listener-specific lifecycle
 - `API_DESIGN_RULES.md` — public async/error surface
-- `PERFORMANCE.md` — bridge/convenience compile and Wasm cost
+- `PERFORMANCE.md` — bridge/convenience Wasm-size, dependency-shape, and structural-efficiency impact

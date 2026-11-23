@@ -46,7 +46,7 @@ Default max active architecture docs: `3`.
 | `FOUNDATION-001`-`FOUNDATION-006` | `architecture/FOUNDATION_RULES.md` | JavaScriptKit dependency/re-export, shared bridge primitives, feature-wrapper boundary, Foundation policy |
 | `BRIDGE-001`-`BRIDGE-008` | `architecture/RUNTIME_BRIDGE.md` | JS value/object/closure lifetime, promises, async/await, callbacks, wasm/native behavior |
 | `CONC-001`-`CONC-008` | `architecture/CONCURRENCY.md` | Swift 6.4 strict concurrency, isolation, Sendable, structured concurrency, cancellation |
-| `PERF-001`-`PERF-010` | `architecture/PERFORMANCE.md` | Compile time, Wasm size, source topology, generic/overload/dependency cost |
+| `PERF-001`-`PERF-010` | `architecture/PERFORMANCE.md` | Wasm size, source topology, structural efficiency, generic/overload/dependency cost |
 | `API-001`-`API-010` | `architecture/API_DESIGN_RULES.md` | Public wrapper identity, canonical surface, types, options, async-first API, ergonomics |
 | `EVENT-001`-`EVENT-007` | `architecture/EVENT_MODEL.md` | Event ownership, listener identity/options, propagation, closure lifetime |
 | `DOM-001`-`DOM-006` | `architecture/DOM_MODEL.md` | DOM ownership, hierarchy, property/attribute semantics, integration |
@@ -66,7 +66,7 @@ Load one primary chunk and normally no more than two supporting chunks.
 | Shared conversion/interop primitive | `FOUNDATION_RULES.md` | `RUNTIME_BRIDGE.md`, `PERFORMANCE.md` when dependency/import cost changes |
 | `JSValue`/`JSObject`/`JSClosure`, promise, callback, wasm behavior | `RUNTIME_BRIDGE.md` | `FOUNDATION_RULES.md`, relevant API owner |
 | Swift 6 isolation, Sendable, task/cancellation ownership | `CONCURRENCY.md` | `RUNTIME_BRIDGE.md`, relevant focused owner |
-| Compile time, Wasm size, source-file topology, overload/generic cost | `PERFORMANCE.md` | relevant semantic owner, `MODULES.md` when target graph changes |
+| Wasm size, source-file topology, structural efficiency, overload/generic/dependency cost | `PERFORMANCE.md` | relevant semantic owner, `MODULES.md` when target graph changes |
 | Event type/listener/attach/detach/options | `EVENT_MODEL.md` | `RUNTIME_BRIDGE.md`, `DOM_MODEL.md` for DOM events |
 | Element/document/window/tree/attributes | `DOM_MODEL.md` | `EVENT_MODEL.md`, `RUNTIME_BRIDGE.md` |
 | CSS values/properties/rules/serialization | `CSS_MODEL.md` | `SPEC_ALIGNMENT.md`, `DOM_MODEL.md` |

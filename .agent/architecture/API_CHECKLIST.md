@@ -30,9 +30,9 @@ Operational planning and review gate for new or materially changed browser API w
 
 ## Performance
 
-- [ ] Convenience overloads/builders/literals delegate to one canonical implementation (`API-007`, `PERF-005`).
-- [ ] Generic/overload/result-builder/source-file expansion has a justified compiler-cost profile (`PERF-003`–`PERF-006`).
-- [ ] Required clean/incremental compile and final Wasm-size evidence exists for material surface/structure changes (`PERF-001`, `PERF-002`, `PERF-009`).
+- [ ] Convenience overloads/builders/literals delegate to one canonical implementation (`API-007`, `PERF-004`).
+- [ ] Generic/overload/result-builder/source-file expansion remains structurally justified and maintainable (`PERF-002`–`PERF-005`).
+- [ ] Required final Wasm-size/dependency/topology evidence exists for material surface/structure changes (`PERF-001`, `PERF-006`, `PERF-008`).
 
 ## Verification and Delivery
 

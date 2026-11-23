@@ -11,15 +11,6 @@ Verified, stable current debt only. Do not record speculative improvements, miss
 - **Owner:** architecture/CONCURRENCY.md
 - **Roadmap:** M1
 
-## SWIFT6-002 — Localization global singleton mutable state
-
-- **Status:** VERIFIED / OPEN
-- **Evidence:** exact-file Swift 6.4 strict-concurrency validation of Sources/Web/Localization/Localization.swift fails in both native and WASI lanes at the unchanged file-level `private var localization = Localization()` with the `MutableGlobalVariable` diagnostic. The FOUND-002 replacement expression itself passes bounded native/WASI validation, so the blocker is the pre-existing singleton ownership rather than the Foundation compatibility repair.
-- **Risk:** once validation reaches target Web, the current global mutable singleton can block strict Swift 6.4 compilation and its execution ownership remains implicit.
-- **Resolution:** audit Localization singleton ownership under architecture/CONCURRENCY.md and replace the unisolated mutable global with truthful actor/global-actor or otherwise proven ownership without forcing worker-capable code onto an incorrect actor.
-- **Owner:** architecture/CONCURRENCY.md
-- **Roadmap:** M1
-
 ## FORM-001 — URL-form encoded opening-bracket key round-trip asymmetry
 
 - **Status:** VERIFIED / OPEN

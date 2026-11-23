@@ -40,7 +40,7 @@ Reflect whether the Web property is read-only, mutable, live, snapshot, or ident
 
 Swift conveniences are an intentional product feature. Fluent modifiers, literal/static-member shorthand, default arguments, convenience initializers, variadics, typed options, and builders are encouraged when they make the API natural to Swift/iOS developers.
 
-Every convenience delegates to one canonical semantic implementation, must not create new Web semantics, and is reviewed for compile/Wasm cost under `PERFORMANCE.md`. Do not rename a standard concept into unrelated framework vocabulary solely for fluency.
+Every convenience delegates to one canonical semantic implementation, must not create new Web semantics, and is reviewed for Wasm-size, dependency-shape, and structural-efficiency impact under `PERFORMANCE.md`. Do not rename a standard concept into unrelated framework vocabulary solely for fluency.
 
 ### API-008 — Documentation and availability truth
 
@@ -52,7 +52,7 @@ An ongoing event/source may gain an `AsyncSequence` projection when buffering, c
 
 ### API-010 — API surface has a performance budget
 
-Public convenience density is valuable, but overload/generic/result-builder expansion is not free. Prefer the smallest implementation machinery that preserves excellent call sites, and measure substantial surface expansions under `PERFORMANCE.md`.
+Public convenience density is valuable, but overload/generic/result-builder expansion is not free. Prefer the smallest implementation machinery that preserves excellent call sites, and review substantial surface expansions for Wasm-size, dependency-shape, and structural-efficiency impact under `PERFORMANCE.md`.
 
 ## Compliance
 

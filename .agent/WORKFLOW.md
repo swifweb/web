@@ -24,7 +24,7 @@ For browser-facing functionality, preserve this default shape:
 inspect current SwifWeb ownership and analogous source
 -> confirm current primary Web-standard semantics when material
 -> establish Swift 6.4 isolation/lifetime/cancellation requirements
--> identify compile-time/Wasm-size risk when the change expands structure or public surface
+-> identify Wasm-size/dependency/topology risk when the change expands structure or public surface
 -> implement the smallest canonical wrapper/behavior in its natural module
 -> add rich but cheap Swift ergonomics over one canonical implementation
 -> focused source/build/test/browser/runtime/performance verification
@@ -60,7 +60,7 @@ Possible evidence includes:
 - promise/async/event lifetime and cancellation evidence;
 - Swift 6.4 strict-concurrency diagnostics when relevant;
 - broad-Foundation absence checks;
-- compile-time and final Wasm-size evidence for performance-triggering changes;
+- final Wasm-size/dependency/topology evidence for performance-triggering changes;
 - exact Markdown link and architecture-ID audit;
 - final Git diff/status inspection.
 

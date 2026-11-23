@@ -16,7 +16,7 @@ Skills are focused procedures, not architecture authority. Load at most one by d
 | New/materially changed browser API wrapper | `API_DESIGN_RULES.md` | `skills/web_api_wrapper_skill.md` |
 | JavaScript value/object/closure, promise, callback, wasm bridge | `RUNTIME_BRIDGE.md` | `skills/js_bridge_skill.md` |
 | Swift 6 isolation/Sendable/task/cancellation work | `CONCURRENCY.md` | use the focused implementation/review skill already appropriate to the changed subsystem |
-| Compile/Wasm/source-topology optimization | `PERFORMANCE.md` | use the focused implementation/review skill already appropriate to the changed subsystem |
+| Wasm-size/dependency/source-topology optimization | `PERFORMANCE.md` | use the focused implementation/review skill already appropriate to the changed subsystem |
 | Event wrapper/listener/options/removal | `EVENT_MODEL.md` | `skills/event_handling_skill.md` |
 | DOM element/tree/document/window work | `DOM_MODEL.md` | `skills/dom_tree_manipulation_skill.md` |
 | CSS typed values/properties/rules/serialization | `CSS_MODEL.md` | `skills/css_composition_skill.md` |

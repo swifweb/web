@@ -19,7 +19,7 @@ The long-term product target is:
 - broad, natural Swift conveniences and shorthands familiar to iOS/Swift developers;
 - comprehensive meaningful tests;
 - browser/Wasm behavior validated in the canonical Docker DevContainer;
-- compile time and final `.wasm` size treated as product-quality metrics, not afterthoughts.
+- final `.wasm` size, dependency shape, and maintainable source structure treated as product-quality concerns, not afterthoughts.
 
 ## Non-Negotiable Execution Baseline
 
@@ -35,15 +35,17 @@ Every substantial milestone must preserve or improve:
 
 1. standards correctness;
 2. Swift 6 concurrency correctness;
-3. compile-time behavior;
-4. final Wasm size;
-5. dependency/import minimality;
+3. final Wasm size;
+4. dependency/import minimality;
+5. maintainable source topology;
 6. test confidence;
 7. Swift developer ergonomics.
 
 A milestone is not complete when it merely compiles.
 
 ## M0 — Swift 6.4 Canonical DevContainer Baseline
+
+**Status: COMPLETED — 2026-11-23.**
 
 Goal: establish one trustworthy execution environment before further production migration.
 
@@ -55,11 +57,13 @@ Required outcomes:
 - verify the actual Swift 6.4 toolchain inside the container;
 - verify the installed WebAssembly SDK/tooling;
 - resolve the package without modifying production source;
-- capture clean-build, representative incremental-build, and baseline Wasm-size measurements;
+- capture the baseline final Wasm-size measurement;
 - capture the complete Swift 6.4 compiler/test/Wasm diagnostic census;
 - do not fix production diagnostics during the baseline probe.
 
-M0 is the active roadmap milestone.
+M0 is complete. The accepted baseline is Swift 6.4.3 in the canonical Web DevContainer with the official `swift-6.4.3-RELEASE_wasm` SDK, clean native package build, WebTests 4/4, representative Web/Worker/SharedWorker Wasm builds, and an accepted full-DX Wasm-size baseline.
+
+M1 is the active roadmap milestone.
 
 ## M1 — Strict Concurrency Foundation
 
@@ -99,7 +103,7 @@ Completion target:
 - any native-only guarded `Foundation` use remains concretely justified and unreachable from `wasm32`;
 - no transitive design assumption that requires the broad Foundation module in the browser/Wasm closure;
 - `FoundationEssentials` imports are used only when actually required;
-- replacements are standards-correct and measured for compile/Wasm impact.
+- replacements are standards-correct and reviewed for Wasm-size, dependency-closure, and structural-efficiency impact.
 
 ## M3 — Async/Await-First Runtime Bridge
 
@@ -153,7 +157,7 @@ For every layer:
 - strict-concurrency audit;
 - async/lifetime audit;
 - API ergonomics audit;
-- source-topology/compile-time audit;
+- source-topology and dependency-shape audit;
 - focused tests;
 - Wasm-size comparison;
 - independent milestone conformance audit.
@@ -171,7 +175,7 @@ Each API-family wave answers:
 - what async/await or `AsyncSequence` projection is appropriate;
 - what browser compatibility/availability constraints exist;
 - what tests prove the behavior;
-- what compile/Wasm cost the added surface introduces.
+- what Wasm/dependency cost the added surface introduces.
 
 Work in bounded API-family waves, not one repository-wide rewrite.
 
@@ -205,29 +209,26 @@ Preferred tools include:
 - `ExpressibleBy*Literal` when the literal has one obvious meaning;
 - result builders when a closure is truly the primary semantic body;
 - variadic conveniences when they materially improve call sites;
-- generic constraints only where they reduce duplication without harming compiler performance.
+- generic constraints only where they reduce duplication without obscuring ownership or inflating the public surface.
 
-Convenience density is a feature, but every convenience must delegate to one canonical semantic implementation and remain performance-conscious.
+Convenience density is a feature, but every convenience must delegate to one canonical semantic implementation and remain structurally simple.
 
-## M8 — Compile-Time and Wasm Optimization Program
+## M8 — Wasm Size and Structural Efficiency Program
 
-Performance is continuous, but this milestone performs deliberate cross-project optimization after the main architecture is modern.
+Structural efficiency is continuous, but this milestone performs deliberate cross-project cleanup after the main architecture is modern.
 
-Investigate with measurement:
+Investigate with concrete size/structure evidence:
 
-- source-file topology and consolidation;
-- tiny-file explosion in repetitive API families;
-- generic specialization/overload pressure;
-- result-builder complexity;
-- unnecessary protocol layers;
-- dependency/target graph cost;
-- import cost;
+- source-file topology and consolidation where ownership/navigation benefit;
+- unnecessary protocol or abstraction layers;
+- dependency/target graph expansion;
+- import/dependency-closure cost;
 - duplicated convenience implementations;
 - `@inlinable`, `@_alwaysEmitIntoClient`, and similar code-size tradeoffs;
-- release optimization settings such as size-focused optimization only through measured experiments;
+- release optimization settings through focused Wasm-size experiments;
 - dead public surface and compatibility code no longer required by the approved modernization.
 
-Large homogeneous source files are explicitly valid when measurement shows they improve compilation. Do not split files merely to satisfy one-type-per-file aesthetics.
+Large homogeneous source files are explicitly valid when they preserve coherent ownership. Do not split files merely to satisfy one-type-per-file aesthetics.
 
 ## M9 — Documentation and Release Readiness
 
@@ -245,6 +246,6 @@ After the technical baseline is accepted:
 
 Update this file only when maintainer-approved sequencing or long-term product direction changes.
 
-Detailed implementation mechanics, temporary blockers, command logs, benchmark runs, and audit evidence belong in `.artifacts/**`.
+Detailed implementation mechanics, temporary blockers, command logs, measurement runs, and audit evidence belong in `.artifacts/**`.
 
 Active executable work belongs in `TASKS.md`.

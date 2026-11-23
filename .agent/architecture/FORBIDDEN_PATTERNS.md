@@ -50,9 +50,9 @@ This does not prohibit event/listener callbacks, builders, state observation, or
 
 Reject project-owned `@unchecked Sendable`, `nonisolated(unsafe)`, unsafe continuations, detached-task workarounds, or equivalent mechanisms added merely to silence Swift 6 diagnostics. Any retained escape hatch requires explicit boundary proof under `CONCURRENCY.md`.
 
-### FORBID-012 — Unmeasured structural performance regression
+### FORBID-012 — Unsupported structural or Wasm-size regression
 
-Reject substantial target/dependency, source-file topology, overload/generic matrix, result-builder, or compatibility-surface expansion when required compile-time/Wasm evidence under `PERFORMANCE.md` is absent.
+Reject substantial target/dependency, source-file topology, overload/generic matrix, result-builder, or compatibility-surface expansion when required Wasm-size/dependency/topology evidence under `PERFORMANCE.md` is absent.
 
 ## Enforcement
 

@@ -105,24 +105,22 @@ Browser/Web-specific rules:
 - new/migrated concurrency-sensitive code must be clean under Swift 6.4 strict-concurrency diagnostics and must not add unchecked/unsafe escape hatches without reviewed proof;
 - the browser/Wasm production path must remain free of broad `Foundation` imports and `Foundation.*` references under `FOUNDATION-006`; native-only guarded imports must be proven unreachable from `wasm32` and concretely justified;
 - one-shot promise/API modernization verifies the async/await surface and does not add redundant completion-handler alternatives without an explicit compatibility reason;
-- substantial API, source-topology, dependency, builder, overload, or generic changes capture the compile-time/Wasm evidence required by `PERFORMANCE.md`.
+- substantial API, source-topology, dependency, builder, overload, or generic changes capture the Wasm-size/topology/dependency evidence required by `PERFORMANCE.md`.
 
 Green tests/builds are evidence, not architecture proof. Independent source/diff/owner review remains mandatory.
 
-## 5. Performance Evidence
+## 5. Structural / Wasm Evidence
 
 For changes routed through `architecture/PERFORMANCE.md`, capture an appropriate before/after subset of:
 
-- clean build time;
-- representative incremental build time;
 - final Wasm byte size;
 - source-file count/topology delta;
 - dependency/target graph delta;
-- compiler warnings/type-check pain revealed by the experiment.
+- compiler warnings or structural complexity revealed by the experiment.
 
 Performance evidence must come from the canonical Swift 6.4 DevContainer and should change one major variable at a time when practical.
 
-Do not treat tiny timing differences from one noisy run as proof. Preserve raw measurements in `.artifacts/**` and promote only stable conclusions.
+Preserve raw size/structure evidence in `.artifacts/**` and promote only stable conclusions.
 
 ## 6. Missing Tool / Runtime Capability
 

@@ -36,7 +36,7 @@ Browser/Wasm production code must not import `Foundation`, reference `Foundation
 
 A native-only `#if !arch(wasm32)` import is not a Wasm-path violation when it serves a concrete native fallback need and remains unreachable from the browser/Wasm build.
 
-`FoundationEssentials` is permitted only for concrete required capabilities. Omit it from files that do not use it. When a small standards-specific operation can replace a broad Foundation-dependent helper, prefer the smaller implementation only after semantic and compile/Wasm evidence supports the tradeoff.
+`FoundationEssentials` is permitted only for concrete required capabilities. Omit it from files that do not use it. When a small standards-specific operation can replace a broad Foundation-dependent helper, prefer the smaller implementation only after semantic and Wasm-size/dependency-closure evidence supports the tradeoff.
 
 ## Related Owners
 

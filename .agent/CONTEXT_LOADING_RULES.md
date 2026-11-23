@@ -34,7 +34,7 @@ For normal work:
 - Web-standard naming/semantic compatibility -> `SPEC_ALIGNMENT.md` primary.
 - JavaScript value/object/closure/promise/callback/wasm behavior -> `RUNTIME_BRIDGE.md` primary.
 - Swift 6 isolation, Sendable, task/cancellation ownership -> `CONCURRENCY.md` primary.
-- Compile-time, Wasm-size, source-topology, overload/generic/dependency-cost work -> `PERFORMANCE.md` primary.
+- Wasm-size, source-topology, structural-efficiency, overload/generic/dependency-cost work -> `PERFORMANCE.md` primary.
 - Shared interop primitive/policy -> `FOUNDATION_RULES.md` primary.
 - Event work -> `EVENT_MODEL.md` primary.
 - DOM work -> `DOM_MODEL.md` primary.
