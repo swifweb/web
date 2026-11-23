@@ -8,7 +8,7 @@
 import WebFoundation
 
 /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/Location)
-public final class Location: InnerStateChangeable, Equatable, @unchecked Sendable {
+@MainActor public final class Location: @MainActor InnerStateChangeable, @MainActor Equatable {
     public static let shared = Location()
     
     /// Name of the element inside DOM

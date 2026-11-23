@@ -9,7 +9,7 @@ import WebFoundation
 import LocationAPI
 
 /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/History)
-public final class History: InnerStateChangeable, Equatable, @unchecked Sendable {
+@MainActor public final class History: @MainActor InnerStateChangeable, @MainActor Equatable {
     public static let shared = History()
     
     /// Name of the element inside DOM

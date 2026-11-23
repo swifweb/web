@@ -24,9 +24,9 @@ public final class ServiceWorkerContainer {
     let jsValue: JSValue
     #endif
     
-    public var shared: ServiceWorkerContainer? { Navigator.shared.serviceWorker }
+    @MainActor public var shared: ServiceWorkerContainer? { Navigator.shared.serviceWorker }
     
-    init? (_ navigator: Navigator) {
+    @MainActor init? (_ navigator: Navigator) {
         #if arch(wasm32)
         let sw: JSValue = navigator.jsValue.serviceWorker
         guard !sw.isUndefined && !sw.isNull else { return nil }

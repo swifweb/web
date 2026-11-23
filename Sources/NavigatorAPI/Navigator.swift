@@ -8,7 +8,7 @@
 import WebFoundation
 
 /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/Navigator)
-public final class Navigator: InnerStateChangeable, Equatable, @unchecked Sendable {
+@MainActor public final class Navigator: @MainActor InnerStateChangeable, @MainActor Equatable {
     public static let shared = Navigator()
     
     /// Name of the element inside DOM
