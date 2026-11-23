@@ -2,14 +2,6 @@
 
 Verified, stable current debt only. Do not record speculative improvements, missing future APIs, transient failures, or duplicate active tasks.
 
-## SWIFT6-001 — Remaining unchecked Sendable browser-state owners
-
-- **Status:** VERIFIED / OPEN
-- **Evidence:** project source currently contains project-owned @unchecked Sendable only on History, Navigator, and Location. LocalStorage and SessionStorage were migrated to truthful @MainActor ownership in the accepted M1 Storage MainActor Ownership 01 slice.
-- **Risk:** the three remaining conformances bypass Swift 6 transfer checking while those types own mutable browser state, JS values, and InnerStateChangeable/state machinery.
-- **Resolution:** audit each owner under architecture/CONCURRENCY.md; replace unchecked transfer claims with truthful actor/global-actor/value ownership or retain only if an explicit boundary proof demonstrates unavoidable safety.
-- **Owner:** architecture/CONCURRENCY.md
-- **Roadmap:** M1
 
 ## FORM-001 — URL-form encoded opening-bracket key round-trip asymmetry
 

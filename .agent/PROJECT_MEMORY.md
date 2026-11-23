@@ -26,6 +26,8 @@ Durable, non-obvious current-state facts useful beyond immediate source and Git 
 - `WebFoundation` owns shared JavaScript interop policy and primitives, but feature wrappers legitimately perform API-specific JavaScript calls through that dependency.
 - `Web` owns project-specific application composition, routing, middleware, localization, and preview support; those are SwifWeb framework facilities, not claimed browser standards.
 - The manifest contains both newer family targets such as `WorkersAPI` and compatibility/specialized targets such as `Worker`, `SharedWorker`, and `ServiceWorker`; placement changes require an explicit migration rather than assumptions from naming alone.
+- Current strict-concurrency integration has no project-owned `@unchecked Sendable`, `nonisolated(unsafe)`, or `@preconcurrency` occurrences in production `Sources/**`. Window-realm `History`, `Location`, and `Navigator` are explicitly `@MainActor`, while worker-specific location/navigation wrappers remain separate.
+- `JavaScriptError` is a transferable textual snapshot: it stores `description`, optional `message`, and optional `stack`, and intentionally retains no raw `JSValue`. JavaScriptKit remains exact `0.26.2`; dependency modernization is deferred rather than used to mask this boundary.
 
 ## Maintenance Reality
 
