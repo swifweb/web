@@ -9,12 +9,12 @@ import WebFoundation
 import WorkersAPI
 import ChannelMessagingAPI
 
-private var sharedworker: SharedWorker!
-
 open class SharedWorker {
+    @WebWorkerActor private static var sharedworker: SharedWorker!
+
     private var isStarted = false
     
-    public static var shared: SharedWorker {
+    @WebWorkerActor public static var shared: SharedWorker {
         #if !arch(wasm32)
         guard sharedworker == nil else {
             return sharedworker
@@ -25,7 +25,7 @@ open class SharedWorker {
         return sharedworker
         #endif
     }
-    public class var current: Self { shared as! Self }
+    @WebWorkerActor public class var current: Self { shared as! Self }
 
     public required init () {
         
@@ -35,7 +35,7 @@ open class SharedWorker {
         
     }
     
-    public static func start() -> SharedWorker {
+    @WebWorkerActor public static func start() -> SharedWorker {
         guard sharedworker == nil else { return sharedworker }
         sharedworker = Self()
         guard !sharedworker.isStarted else { return sharedworker }
