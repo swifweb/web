@@ -1,21 +1,25 @@
 import JavaScriptKit
 
-/// A Swift error that preserves the JavaScript value associated with a rejected
-/// promise or a JavaScript-backed bridge failure.
+/// A Swift error that snapshots transferable details from a rejected JavaScript
+/// value or a JavaScript-backed bridge failure.
 ///
-/// The underlying JavaScript value is thread-affine. Access jsValue only from
-/// the JavaScript execution context that owns it. The textual description is
-/// captured when the error is created and can be inspected independently.
+/// JavaScript values are bound to their owning execution context and are not
+/// retained by this error. Textual failure details are captured while the
+/// JavaScript value is still being accessed in that context.
 public struct JavaScriptError: Error, CustomStringConvertible {
-    public nonisolated(unsafe) let jsValue: JSValue
     public let description: String
+    public let message: String?
+    public let stack: String?
 
     package init(_ jsValue: JSValue) {
-        self.jsValue = jsValue
         if let error = JSError(from: jsValue) {
             self.description = error.description
+            self.message = error.message
+            self.stack = error.stack
         } else {
             self.description = String(describing: jsValue)
+            self.message = nil
+            self.stack = nil
         }
     }
 
