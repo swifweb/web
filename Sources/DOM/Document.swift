@@ -9,7 +9,7 @@ import WebFoundation
 
 /// Represents any web page loaded in the browser
 /// and serves as an entry point into the web page's content.
-@MainActor public class Document: DOMElement, EventTarget {
+@MainActor public class Document: @MainActor DOMElement, @MainActor EventTarget {
     public lazy var storage: Storage = .init()
     public var jsValue: JSValue { domElement }
     

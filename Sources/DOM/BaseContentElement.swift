@@ -8,7 +8,7 @@
 import FoundationEssentials
 import JavaScriptKit
 
-open class BaseContentElement: BaseElement, _BaseContentElementable {
+open class BaseContentElement: BaseElement, @MainActor _BaseContentElementable {
     required public init() {
         super.init()
     }

@@ -8,7 +8,7 @@
 import WebFoundation
 import Events
 
-@MainActor public class Window: EventListenerCompatibleObject, EventTarget {
+@MainActor public class Window: EventListenerCompatibleObject, @MainActor EventTarget {
     public lazy var storage: Storage = .init()
     public var jsValue: JSValue { domElement }
     

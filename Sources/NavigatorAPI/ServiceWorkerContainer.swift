@@ -279,7 +279,7 @@ public class ServiceWorkerRegistration: EventTarget {
         self.jsValue = jsValue
     }
     
-    isolated deinit {
+    deinit {
         #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
         onupdatefoundClosure.release()
         #endif
@@ -502,7 +502,7 @@ public final class ServiceWorker: Worker {
         onstatechangeHandlers.removeAll()
     }
     
-    isolated deinit {
+    deinit {
         shutdown()
     }
 }

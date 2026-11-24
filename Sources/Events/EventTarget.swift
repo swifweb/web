@@ -10,7 +10,7 @@ import WebFoundation
 /// DOM interface implemented by objects that can receive events and may have listeners for them.
 ///
 /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget)
-@MainActor public protocol EventTarget: JSValuable, Storageable {}
+public protocol EventTarget: JSValuable, Storageable {}
 
 /// Specifies characteristics about the event listener
 public struct EventListenerAddOptions: ConvertibleToJSValue {
@@ -93,9 +93,7 @@ extension EventTarget {
         var eventHandler: EventListenerContainer.Handler!
         eventHandler = EventListenerContainer.Handler(closure: {
             if options.once {
-                MainActor.assumeIsolated {
-                    self.container.remove(from: name, handler: eventHandler)
-                }
+                self.container.remove(from: name, handler: eventHandler)
             }
             handler($0)
         })
@@ -191,7 +189,7 @@ extension EventTarget {
     }
 }
 
-@MainActor class EventTargetContainer: AnyStorageValue, StorageKey {
+class EventTargetContainer: AnyStorageValue, StorageKey {
     typealias Value = EventTargetContainer
     
     private lazy var eventListeners: [EventName: EventListenerContainer] = [:]
@@ -223,7 +221,7 @@ extension EventTarget {
     }
 }
 
-@MainActor class EventListenerContainer: AnyStorageValue {
+class EventListenerContainer: AnyStorageValue {
     final class BaseEvent: AnyEvent {
         let jsEvent: JSValue
         let type: EventName
@@ -245,30 +243,22 @@ extension EventTarget {
     var handlers: [Handler]
     private var isShutdown = false
     
-    struct Handler: Equatable {
-        let id: UInt64
+    final class Handler: Equatable {
         let closure: (BaseEvent) -> Void
 
-        @MainActor
         init(closure: @escaping (BaseEvent) -> Void) {
-            Self.nextID &+= 1
-            self.id = Self.nextID
             self.closure = closure
         }
 
-        @MainActor private static var nextID: UInt64 = 0
-
-        static func == (lhs: Self, rhs: Self) -> Bool {
-            lhs.id == rhs.id
+        static func == (lhs: Handler, rhs: Handler) -> Bool {
+            lhs === rhs
         }
     }
     
     lazy var closure: JSClosure = JSClosure { args -> JSValue in
-        MainActor.assumeIsolated {
-            self.handlers.forEach { handler in
-                handler.closure(.init(args.first))
-                self.handlers.removeAll(where: { $0 == handler })
-            }
+        self.handlers.forEach { handler in
+            handler.closure(.init(args.first))
+            self.handlers.removeAll(where: { $0 == handler })
         }
         return .undefined
     }
@@ -277,7 +267,7 @@ extension EventTarget {
         handlers = [handler]
     }
     
-    isolated deinit {
+    deinit {
         shutdown()
     }
 

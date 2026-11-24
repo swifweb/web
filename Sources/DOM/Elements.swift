@@ -14,7 +14,7 @@ import WebFoundation
 /// provides contact information for a person or people, or for an organization.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/address)
-open class Address: BaseActiveElement, ScrollHandleable {}
+open class Address: BaseActiveElement, @MainActor ScrollHandleable {}
 
 /// The HTML `<article>` element represents a self-contained composition
 /// in a document, page, application, or site, which is intended
@@ -40,7 +40,7 @@ open class Footer: BaseActiveElement {}
 /// `<h1>` is the highest section level and `<h6>` is the lowest.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/h1)
-open class H1: BaseActiveElement, ScrollHandleable, _StringInitializable {
+open class H1: BaseActiveElement, @MainActor ScrollHandleable, @MainActor _StringInitializable {
     var value: String {
         get { innerText }
         set { innerText = newValue }
@@ -61,7 +61,7 @@ open class H1: BaseActiveElement, ScrollHandleable, _StringInitializable {
 /// `<h1>` is the highest section level and `<h6>` is the lowest.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/h2)
-open class H2: BaseActiveElement, ScrollHandleable, _StringInitializable {
+open class H2: BaseActiveElement, @MainActor ScrollHandleable, @MainActor _StringInitializable {
     var value: String {
         get { innerText }
         set { innerText = newValue }
@@ -82,7 +82,7 @@ open class H2: BaseActiveElement, ScrollHandleable, _StringInitializable {
 /// `<h1>` is the highest section level and `<h6>` is the lowest.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/h3)
-open class H3: BaseActiveElement, ScrollHandleable, _StringInitializable {
+open class H3: BaseActiveElement, @MainActor ScrollHandleable, @MainActor _StringInitializable {
     var value: String {
         get { innerText }
         set { innerText = newValue }
@@ -103,7 +103,7 @@ open class H3: BaseActiveElement, ScrollHandleable, _StringInitializable {
 /// `<h1>` is the highest section level and `<h6>` is the lowest.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/h4)
-open class H4: BaseActiveElement, ScrollHandleable, _StringInitializable {
+open class H4: BaseActiveElement, @MainActor ScrollHandleable, @MainActor _StringInitializable {
     var value: String {
         get { innerText }
         set { innerText = newValue }
@@ -124,7 +124,7 @@ open class H4: BaseActiveElement, ScrollHandleable, _StringInitializable {
 /// `<h1>` is the highest section level and `<h6>` is the lowest.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/h5)
-open class H5: BaseActiveElement, ScrollHandleable, _StringInitializable {
+open class H5: BaseActiveElement, @MainActor ScrollHandleable, @MainActor _StringInitializable {
     var value: String {
         get { innerText }
         set { innerText = newValue }
@@ -145,7 +145,7 @@ open class H5: BaseActiveElement, ScrollHandleable, _StringInitializable {
 /// `<h1>` is the highest section level and `<h6>` is the lowest.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/h6)
-open class H6: BaseActiveElement, ScrollHandleable, _StringInitializable {
+open class H6: BaseActiveElement, @MainActor ScrollHandleable, @MainActor _StringInitializable {
     var value: String {
         get { innerText }
         set { innerText = newValue }
@@ -261,7 +261,7 @@ public typealias WLink = Link
 /// ```
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link)
-open class Link: BaseActiveElement, ErrorHandleable, LoadHandleable {
+open class Link: BaseActiveElement, @MainActor ErrorHandleable, @MainActor LoadHandleable {
     
 }
 
@@ -291,7 +291,7 @@ open class Meta: BaseElement {
 /// The HTML `<style>` element contains style information for a document, or part of a document.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/style)
-open class Style: BaseElement, LoadHandleable {
+open class Style: BaseElement, @MainActor LoadHandleable {
     
 }
 
@@ -299,7 +299,7 @@ open class Style: BaseElement, LoadHandleable {
 /// that is shown in a Browser's title bar or a page's tab.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title)
-open class Title: BaseContentElement, _StringInitializable {
+open class Title: BaseContentElement, @MainActor _StringInitializable {
     var value: String {
         get { innerHTML }
         set { innerHTML = newValue }
@@ -348,7 +348,7 @@ open class Embed: BaseActiveElement {
 /// ```
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe)
-open class IFrame: BaseElement, LoadHandleable {
+open class IFrame: BaseElement, @MainActor LoadHandleable {
 
 }
 
@@ -365,7 +365,7 @@ open class IFrame: BaseElement, LoadHandleable {
 /// ```
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/object)
-open class Object: BaseActiveElement, ErrorHandleable, ScrollHandleable {
+open class Object: BaseActiveElement, @MainActor ErrorHandleable, @MainActor ScrollHandleable {
 
 }
 
@@ -449,7 +449,7 @@ open class DataList: BaseActiveElement {
 /// The HTML `<fieldset>` element is used to group several controls as well as labels (label) within a web form.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset)
-open class FieldSet: BaseActiveElement, ScrollHandleable {
+open class FieldSet: BaseActiveElement, @MainActor ScrollHandleable {
 
 }
 
@@ -459,7 +459,7 @@ public typealias WForm = Form
 /// containing interactive controls for submitting information.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form)
-open class Form: BaseActiveElement, ResetHandleable, ScrollHandleable, SubmitHandleable {
+open class Form: BaseActiveElement, @MainActor ResetHandleable, @MainActor ScrollHandleable, @MainActor SubmitHandleable {
 
 }
 
@@ -491,7 +491,7 @@ open class InputButton: BaseActiveElement {
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox)
-open class InputCheckbox: BaseActiveElement, ChangeHandleable, InvalidHandleable, Selectable {
+open class InputCheckbox: BaseActiveElement, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor Selectable {
     nonisolated public override class var name: String { "input" }
 
     @State public var checked = false
@@ -558,7 +558,7 @@ open class InputCheckbox: BaseActiveElement, ChangeHandleable, InvalidHandleable
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/color)
-open class InputColor: BaseActiveElement, ChangeHandleable, InvalidHandleable, InputHandleable, Selectable {
+open class InputColor: BaseActiveElement, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor InputHandleable, @MainActor Selectable {
     nonisolated public override class var name: String { "input" }
 
     @State public var text: String = "#000000"
@@ -618,7 +618,7 @@ open class InputColor: BaseActiveElement, ChangeHandleable, InvalidHandleable, I
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date)
-open class InputDate: BaseActiveElement, _StringInitializable, ChangeHandleable, InvalidHandleable, InputHandleable, SelectHandleable, Selectable {
+open class InputDate: BaseActiveElement, @MainActor _StringInitializable, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor InputHandleable, @MainActor SelectHandleable, @MainActor Selectable {
     nonisolated public override class var name: String { "input" }
 
     @State public var text: String = ""
@@ -697,7 +697,7 @@ open class InputDate: BaseActiveElement, _StringInitializable, ChangeHandleable,
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
-open class InputDateTime: BaseActiveElement, _StringInitializable, ChangeHandleable, InvalidHandleable, InputHandleable, SelectHandleable, Selectable {
+open class InputDateTime: BaseActiveElement, @MainActor _StringInitializable, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor InputHandleable, @MainActor SelectHandleable, @MainActor Selectable {
     nonisolated public override class var name: String { "input" }
 
     @State public var text: String = ""
@@ -777,7 +777,7 @@ open class InputDateTime: BaseActiveElement, _StringInitializable, ChangeHandlea
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/email)
-open class InputEmail: BaseActiveElement, _StringInitializable, ChangeHandleable, InvalidHandleable, InputHandleable, SelectHandleable, SearchHandleable, Selectable {
+open class InputEmail: BaseActiveElement, @MainActor _StringInitializable, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor InputHandleable, @MainActor SelectHandleable, @MainActor SearchHandleable, @MainActor Selectable {
     nonisolated public override class var name: String { "input" }
 
     @State public var text: String = ""
@@ -837,7 +837,7 @@ open class InputEmail: BaseActiveElement, _StringInitializable, ChangeHandleable
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
-open class InputFile: BaseActiveElement, ChangeHandleable, InvalidHandleable, SelectHandleable {
+open class InputFile: BaseActiveElement, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor SelectHandleable {
     nonisolated public override class var name: String { "input" }
 
     @State public internal(set) var files: [File] = []
@@ -916,7 +916,7 @@ open class InputHidden: BaseActiveElement {
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/image)
-open class InputImage: BaseActiveElement, ErrorHandleable {
+open class InputImage: BaseActiveElement, @MainActor ErrorHandleable {
     nonisolated public override class var name: String { "input" }
 
     public required init() {
@@ -931,7 +931,7 @@ open class InputImage: BaseActiveElement, ErrorHandleable {
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
-open class InputList: BaseActiveElement, ChangeHandleable, InvalidHandleable, SelectHandleable {
+open class InputList: BaseActiveElement, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor SelectHandleable {
     nonisolated public override class var name: String { "input" }
 
     public required init() {
@@ -951,7 +951,7 @@ open class InputList: BaseActiveElement, ChangeHandleable, InvalidHandleable, Se
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
-open class InputMonth: BaseActiveElement, _StringInitializable, ChangeHandleable, InvalidHandleable, InputHandleable, SelectHandleable {
+open class InputMonth: BaseActiveElement, @MainActor _StringInitializable, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor InputHandleable, @MainActor SelectHandleable {
     nonisolated public override class var name: String { "input" }
 
     @State public var text: String = ""
@@ -1031,7 +1031,7 @@ open class InputMonth: BaseActiveElement, _StringInitializable, ChangeHandleable
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
-open class InputNumber: BaseActiveElement, ChangeHandleable, InvalidHandleable, InputHandleable, SelectHandleable, SearchHandleable, Selectable {
+open class InputNumber: BaseActiveElement, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor InputHandleable, @MainActor SelectHandleable, @MainActor SearchHandleable, @MainActor Selectable {
     nonisolated public override class var name: String { "input" }
 
     @State public var text: String = ""
@@ -1110,7 +1110,7 @@ open class InputNumber: BaseActiveElement, ChangeHandleable, InvalidHandleable, 
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
-open class InputPassword: BaseActiveElement, _StringInitializable, ChangeHandleable, InvalidHandleable, InputHandleable, SelectHandleable, SearchHandleable, Selectable, RangeTextable, SelectionRangeable {
+open class InputPassword: BaseActiveElement, @MainActor _StringInitializable, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor InputHandleable, @MainActor SelectHandleable, @MainActor SearchHandleable, @MainActor Selectable, @MainActor RangeTextable, @MainActor SelectionRangeable {
     nonisolated public override class var name: String { "input" }
 
     @State public var text: String = ""
@@ -1169,7 +1169,7 @@ open class InputPassword: BaseActiveElement, _StringInitializable, ChangeHandlea
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
-open class InputRadio: BaseActiveElement, ChangeHandleable, InvalidHandleable, Selectable {
+open class InputRadio: BaseActiveElement, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor Selectable {
     nonisolated public override class var name: String { "input" }
 
     @State public var checked = false
@@ -1216,7 +1216,7 @@ open class InputRadio: BaseActiveElement, ChangeHandleable, InvalidHandleable, S
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range)
-open class InputRange: BaseActiveElement, ChangeHandleable, InputHandleable, InvalidHandleable {
+open class InputRange: BaseActiveElement, @MainActor ChangeHandleable, @MainActor InputHandleable, @MainActor InvalidHandleable {
     nonisolated public override class var name: String { "input" }
 
     @State public var value: Double = 0
@@ -1320,7 +1320,7 @@ open class InputReset: BaseActiveElement {
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
-open class InputSearch: BaseActiveElement, _StringInitializable, ChangeHandleable, InvalidHandleable, InputHandleable, SelectHandleable, SearchHandleable, Selectable, RangeTextable, SelectionRangeable {
+open class InputSearch: BaseActiveElement, @MainActor _StringInitializable, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor InputHandleable, @MainActor SelectHandleable, @MainActor SearchHandleable, @MainActor Selectable, @MainActor RangeTextable, @MainActor SelectionRangeable {
     nonisolated public override class var name: String { "input" }
 
     @State public var text: String = ""
@@ -1397,7 +1397,7 @@ open class InputSubmit: BaseActiveElement {
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
-open class InputTel: BaseActiveElement, _StringInitializable, ChangeHandleable, InvalidHandleable, InputHandleable, SelectHandleable, SearchHandleable, Selectable, RangeTextable, SelectionRangeable {
+open class InputTel: BaseActiveElement, @MainActor _StringInitializable, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor InputHandleable, @MainActor SelectHandleable, @MainActor SearchHandleable, @MainActor Selectable, @MainActor RangeTextable, @MainActor SelectionRangeable {
     nonisolated public override class var name: String { "input" }
 
     @State public var text: String = ""
@@ -1457,7 +1457,7 @@ open class InputTel: BaseActiveElement, _StringInitializable, ChangeHandleable, 
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
-open class InputText: BaseActiveElement, _StringInitializable, ChangeHandleable, InvalidHandleable, InputHandleable, SelectHandleable, SearchHandleable, Selectable, RangeTextable, SelectionRangeable {
+open class InputText: BaseActiveElement, @MainActor _StringInitializable, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor InputHandleable, @MainActor SelectHandleable, @MainActor SearchHandleable, @MainActor Selectable, @MainActor RangeTextable, @MainActor SelectionRangeable {
     nonisolated public override class var name: String { "input" }
 
     @State public var text: String = ""
@@ -1516,7 +1516,7 @@ open class InputText: BaseActiveElement, _StringInitializable, ChangeHandleable,
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
-open class InputTime: BaseActiveElement, _StringInitializable, ChangeHandleable, InvalidHandleable, InputHandleable, SelectHandleable, Selectable, RangeTextable, SelectionRangeable {
+open class InputTime: BaseActiveElement, @MainActor _StringInitializable, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor InputHandleable, @MainActor SelectHandleable, @MainActor Selectable, @MainActor RangeTextable, @MainActor SelectionRangeable {
     nonisolated public override class var name: String { "input" }
 
     @State public var text: String = ""
@@ -1596,7 +1596,7 @@ open class InputTime: BaseActiveElement, _StringInitializable, ChangeHandleable,
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
-open class InputURL: BaseActiveElement, _StringInitializable, ChangeHandleable, InvalidHandleable, InputHandleable, SelectHandleable, SearchHandleable, Selectable {
+open class InputURL: BaseActiveElement, @MainActor _StringInitializable, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor InputHandleable, @MainActor SelectHandleable, @MainActor SearchHandleable, @MainActor Selectable {
     nonisolated public override class var name: String { "input" }
 
     @State public var text: String = ""
@@ -1657,7 +1657,7 @@ open class InputURL: BaseActiveElement, _StringInitializable, ChangeHandleable, 
 /// depending on the device and user agent.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input)
-open class InputWeek: BaseActiveElement, _StringInitializable, ChangeHandleable, InvalidHandleable, InputHandleable, SelectHandleable, Selectable {
+open class InputWeek: BaseActiveElement, @MainActor _StringInitializable, @MainActor ChangeHandleable, @MainActor InvalidHandleable, @MainActor InputHandleable, @MainActor SelectHandleable, @MainActor Selectable {
     nonisolated public override class var name: String { "input" }
 
     @State public var text: String = ""
@@ -1732,7 +1732,7 @@ public typealias WLabel = Label
 /// The HTML `<label>` element represents a caption for an item in a user interface.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label)
-open class Label: BaseActiveElement, _StringInitializable {
+open class Label: BaseActiveElement, @MainActor _StringInitializable {
     @State public var text: String = ""
     
     /// String initializer
@@ -1758,7 +1758,7 @@ open class Label: BaseActiveElement, _StringInitializable {
 /// The HTML `<legend>` element represents a caption for the content of its parent fieldset.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/legend)
-open class Legend: BaseActiveElement, _StringInitializable {
+open class Legend: BaseActiveElement, @MainActor _StringInitializable {
     @State public var text: String = ""
     
     /// String initializer
@@ -1866,7 +1866,7 @@ open class OptGroup: BaseActiveElement {
 /// in popups and other lists of items in an HTML document.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/option)
-open class Option: BaseActiveElement, _StringInitializable {
+open class Option: BaseActiveElement, @MainActor _StringInitializable {
     @State public var text: String = ""
     
     /// String initializer
@@ -1965,7 +1965,7 @@ open class Progress: BaseActiveElement {
 /// ```
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select)
-open class Select: BaseActiveElement, ChangeHandleable, ScrollHandleable {
+open class Select: BaseActiveElement, @MainActor ChangeHandleable, @MainActor ScrollHandleable {
     @State public var text: String = ""
 
     /// Convenience getter
@@ -2028,7 +2028,7 @@ open class Select: BaseActiveElement, ChangeHandleable, ScrollHandleable {
 /// for example a comment on a review or feedback form.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea)
-open class TextArea: BaseActiveElement, _StringInitializable, ChangeHandleable, InputHandleable, ScrollHandleable, SelectHandleable {
+open class TextArea: BaseActiveElement, @MainActor _StringInitializable, @MainActor ChangeHandleable, @MainActor InputHandleable, @MainActor ScrollHandleable, @MainActor SelectHandleable {
     @State public var text: String = ""
 
     var inputEventHasNeverFired = true
@@ -2097,14 +2097,14 @@ open class Area: BaseActiveElement {
 /// It can also be the destination for streamed media, using a MediaStream.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio)
-open class Audio: BaseActiveElement, AbortHandleable, CanPlayHandleable, CanPlayThroughHandleable, DurationChangeHandleable, EndedHandleable, LoadedDataHandleable, LoadedMetadataHandleable, LoadStartHandleable, PauseHandleable, PlayHandleable, PlayingHandleable, ProgressHandleable, RateChangeHandleable, SeekedHandleable, SeekingHandleable, StalledHandleable, SuspendHandleable, TimeUpdateHandleable, VolumeChangeHandleable, WaitingHandleable {
+open class Audio: BaseActiveElement, @MainActor AbortHandleable, @MainActor CanPlayHandleable, @MainActor CanPlayThroughHandleable, @MainActor DurationChangeHandleable, @MainActor EndedHandleable, @MainActor LoadedDataHandleable, @MainActor LoadedMetadataHandleable, @MainActor LoadStartHandleable, @MainActor PauseHandleable, @MainActor PlayHandleable, @MainActor PlayingHandleable, @MainActor ProgressHandleable, @MainActor RateChangeHandleable, @MainActor SeekedHandleable, @MainActor SeekingHandleable, @MainActor StalledHandleable, @MainActor SuspendHandleable, @MainActor TimeUpdateHandleable, @MainActor VolumeChangeHandleable, @MainActor WaitingHandleable {
     
 }
 
 /// The HTML `<img>` element embeds an image into the document.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img)
-open class Img: BaseActiveElement, ErrorHandleable, LoadHandleable {
+open class Img: BaseActiveElement, @MainActor ErrorHandleable, @MainActor LoadHandleable {
     
 }
 
@@ -2131,7 +2131,7 @@ open class Track: BaseActiveElement {
 /// but the audio element may provide a more appropriate user experience.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video)
-open class Video: BaseActiveElement, AbortHandleable, CanPlayHandleable, CanPlayThroughHandleable, DurationChangeHandleable, EndedHandleable, LoadedDataHandleable, LoadedMetadataHandleable, LoadStartHandleable, PauseHandleable, PlayHandleable, PlayingHandleable, ProgressHandleable, RateChangeHandleable, SeekedHandleable, SeekingHandleable, StalledHandleable, SuspendHandleable, TimeUpdateHandleable, VolumeChangeHandleable, WaitingHandleable {
+open class Video: BaseActiveElement, @MainActor AbortHandleable, @MainActor CanPlayHandleable, @MainActor CanPlayThroughHandleable, @MainActor DurationChangeHandleable, @MainActor EndedHandleable, @MainActor LoadedDataHandleable, @MainActor LoadedMetadataHandleable, @MainActor LoadStartHandleable, @MainActor PauseHandleable, @MainActor PlayHandleable, @MainActor PlayingHandleable, @MainActor ProgressHandleable, @MainActor RateChangeHandleable, @MainActor SeekedHandleable, @MainActor SeekingHandleable, @MainActor StalledHandleable, @MainActor SuspendHandleable, @MainActor TimeUpdateHandleable, @MainActor VolumeChangeHandleable, @MainActor WaitingHandleable {
     
 }
 
@@ -2410,7 +2410,7 @@ open class Wbr: BaseActiveElement {
 /// in which information is visible only when the widget is toggled into an "open" state.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details)
-open class Details: BaseActiveElement, ToggleHandleable {
+open class Details: BaseActiveElement, @MainActor ToggleHandleable {
 
 }
 
@@ -2427,7 +2427,7 @@ open class Dialog: BaseActiveElement {
 /// as well as context menus, such as those that might appear underneath a button after it has been clicked.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/menu)
-open class Menu: BaseActiveElement, ScrollHandleable, ShowHandleable {
+open class Menu: BaseActiveElement, @MainActor ScrollHandleable, @MainActor ShowHandleable {
 
 }
 
@@ -2461,7 +2461,7 @@ open class NoScript: BaseElement {
 /// this is typically used to embed or refer to JavaScript code.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script)
-open class Script: BaseContentElement, ErrorHandleable, LoadHandleable, _StringInitializable {
+open class Script: BaseContentElement, @MainActor ErrorHandleable, @MainActor LoadHandleable, @MainActor _StringInitializable {
     required public convenience init <U>(_ title: U) where U: UniValue, U.UniValue == String {
         self.init()
         value = title.uniValue
@@ -2485,7 +2485,7 @@ open class Html: BaseElement {
 /// There can be only one `<body>` element in a document.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/body)
-open class Body: BaseContentElement, AfterPrintHandleable, BeforePrintHandleable, BeforeUnloadHandleable, HashChangeHandleable, OfflineHandleable, OnlineHandleable, PageHideHandleable, PageShowHandleable, ResizeHandleable, UnloadHandleable, ScrollHandleable, LoadHandleable {
+open class Body: BaseContentElement, @MainActor AfterPrintHandleable, @MainActor BeforePrintHandleable, @MainActor BeforeUnloadHandleable, @MainActor HashChangeHandleable, @MainActor OfflineHandleable, @MainActor OnlineHandleable, @MainActor PageHideHandleable, @MainActor PageShowHandleable, @MainActor ResizeHandleable, @MainActor UnloadHandleable, @MainActor ScrollHandleable, @MainActor LoadHandleable {
     
 }
 
@@ -3119,7 +3119,7 @@ open class SVGView: BaseActiveElement {
 /// The HTML `<caption>` element specifies the caption (or title) of a table.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/caption)
-open class Caption: BaseActiveStringElement, ScrollHandleable {
+open class Caption: BaseActiveStringElement, @MainActor ScrollHandleable {
 
 }
 
@@ -3152,7 +3152,7 @@ open class Table: BaseActiveElement {
 /// of table rows (tr elements), indicating that they comprise the body of the table (table).
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/tbody)
-open class TBody: BaseActiveElement, ScrollHandleable {
+open class TBody: BaseActiveElement, @MainActor ScrollHandleable {
 
 }
 
@@ -3167,7 +3167,7 @@ open class Td: BaseActiveStringElement {
 /// The HTML `<tfoot>` element defines a set of rows summarizing the columns of the table.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/tfoot)
-open class TFoot: BaseActiveElement, ScrollHandleable {
+open class TFoot: BaseActiveElement, @MainActor ScrollHandleable {
 
 }
 
@@ -3182,7 +3182,7 @@ open class Th: BaseActiveStringElement {
 /// The HTML `<thead>` element defines a set of rows defining the head of the columns of the table.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/thead)
-open class THead: BaseActiveElement, ScrollHandleable {
+open class THead: BaseActiveElement, @MainActor ScrollHandleable {
 
 }
 
@@ -3203,7 +3203,7 @@ open class Tr: BaseActiveElement {
 /// while a text representation of the source can be given using the cite element.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/blockquote)
-open class BlockQuote: BaseActiveStringElement, ScrollHandleable {
+open class BlockQuote: BaseActiveStringElement, @MainActor ScrollHandleable {
     
 }
 
@@ -3211,7 +3211,7 @@ open class BlockQuote: BaseActiveStringElement, ScrollHandleable {
 /// or value for the preceding term (dt) in a description list (dl).
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dd)
-open class Dd: BaseActiveStringElement, ScrollHandleable {
+open class Dd: BaseActiveStringElement, @MainActor ScrollHandleable {
     
 }
 
@@ -3221,7 +3221,7 @@ open class Dd: BaseActiveStringElement, ScrollHandleable {
 /// or some kind of layout model like Flexbox is applied to its parent element).
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/div)
-open class Div: BaseActiveStringElement, ScrollHandleable {
+open class Div: BaseActiveStringElement, @MainActor ScrollHandleable {
     required public init() {
         super.init()
     }
@@ -3233,7 +3233,7 @@ open class Div: BaseActiveStringElement, ScrollHandleable {
 /// are to implement a glossary or to display metadata (a list of key-value pairs).
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl)
-open class Dl: BaseActiveElement, ScrollHandleable {
+open class Dl: BaseActiveElement, @MainActor ScrollHandleable {
 
 }
 
@@ -3241,7 +3241,7 @@ open class Dl: BaseActiveElement, ScrollHandleable {
 /// and as such must be used inside a dl element.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dt)
-open class Dt: BaseActiveStringElement, ScrollHandleable {
+open class Dt: BaseActiveStringElement, @MainActor ScrollHandleable {
     
 }
 
@@ -3274,21 +3274,21 @@ open class Hr: BaseActiveElement {
 /// The HTML `<li>` element is used to represent an item in a list.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li)
-open class Li: BaseActiveStringElement, ScrollHandleable {
+open class Li: BaseActiveStringElement, @MainActor ScrollHandleable {
     
 }
 
 /// The HTML `<ol>` element represents an ordered list of items — typically rendered as a numbered list.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ol)
-open class Ol: BaseActiveElement, ScrollHandleable {
+open class Ol: BaseActiveElement, @MainActor ScrollHandleable {
 
 }
 
 /// The HTML `<p>` element represents a paragraph.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/p)
-open class P: BaseActiveStringElement, ScrollHandleable {
+open class P: BaseActiveStringElement, @MainActor ScrollHandleable {
     
 }
 
@@ -3296,7 +3296,7 @@ open class P: BaseActiveStringElement, ScrollHandleable {
 /// which is to be presented exactly as written in the HTML file.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/pre)
-open class Pre: BaseActiveStringElement, ScrollHandleable {
+open class Pre: BaseActiveStringElement, @MainActor ScrollHandleable {
     
 }
 
@@ -3304,7 +3304,7 @@ open class Pre: BaseActiveStringElement, ScrollHandleable {
 /// typically rendered as a bulleted list.
 ///
 /// [Learn more ->](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul)
-open class Ul: BaseActiveElement, ScrollHandleable {
+open class Ul: BaseActiveElement, @MainActor ScrollHandleable {
 
 }
 

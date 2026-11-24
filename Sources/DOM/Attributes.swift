@@ -78,8 +78,8 @@ extension AcceptAttrable {
     }
 }
 
-extension Form: AcceptAttrable {}
-extension InputFile: AcceptAttrable {}
+extension Form: @MainActor AcceptAttrable {}
+extension InputFile: @MainActor AcceptAttrable {}
 
 // MARK: - AcceptCharsetAttrable
 
@@ -151,7 +151,7 @@ extension AcceptCharsetAttrable {
     }
 }
 
-extension Form: AcceptCharsetAttrable {}
+extension Form: @MainActor AcceptCharsetAttrable {}
 
 // MARK: - AccessKeyAttrable
 
@@ -183,7 +183,7 @@ extension AccessKeyAttrable {
     }
 }
 
-extension BaseActiveElement: AccessKeyAttrable {}
+extension BaseActiveElement: @MainActor AccessKeyAttrable {}
 
 // MARK: - ActionAttrable
 
@@ -223,7 +223,7 @@ extension ActionAttrable {
     }
 }
 
-extension Form: ActionAttrable {}
+extension Form: @MainActor ActionAttrable {}
 
 // MARK: - AlignAttrable
 
@@ -261,20 +261,20 @@ extension AlignAttrable {
     }
 }
 
-extension Caption: AlignAttrable {}
-extension Col: AlignAttrable {}
-extension ColGroup: AlignAttrable {}
-extension Div: AlignAttrable {}
-extension Hr: AlignAttrable {}
-extension IFrame: AlignAttrable {}
-extension Img: AlignAttrable {}
-extension Table: AlignAttrable {}
-extension TBody: AlignAttrable {}
-extension Td: AlignAttrable {}
-extension TFoot: AlignAttrable {}
-extension Th: AlignAttrable {}
-extension THead: AlignAttrable {}
-extension Tr: AlignAttrable {}
+extension Caption: @MainActor AlignAttrable {}
+extension Col: @MainActor AlignAttrable {}
+extension ColGroup: @MainActor AlignAttrable {}
+extension Div: @MainActor AlignAttrable {}
+extension Hr: @MainActor AlignAttrable {}
+extension IFrame: @MainActor AlignAttrable {}
+extension Img: @MainActor AlignAttrable {}
+extension Table: @MainActor AlignAttrable {}
+extension TBody: @MainActor AlignAttrable {}
+extension Td: @MainActor AlignAttrable {}
+extension TFoot: @MainActor AlignAttrable {}
+extension Th: @MainActor AlignAttrable {}
+extension THead: @MainActor AlignAttrable {}
+extension Tr: @MainActor AlignAttrable {}
 
 // MARK: - AltAttrable
 
@@ -310,9 +310,9 @@ extension AltAttrable {
     }
 }
 
-extension Area: AltAttrable {}
-extension Img: AltAttrable {}
-extension InputImage: AltAttrable {}
+extension Area: @MainActor AltAttrable {}
+extension Img: @MainActor AltAttrable {}
+extension InputImage: @MainActor AltAttrable {}
 
 // MARK: - AsAttrable
 
@@ -358,7 +358,7 @@ extension AsAttrable {
     }
 }
 
-extension Link: AsAttrable {}
+extension Link: @MainActor AsAttrable {}
 
 // MARK: - AsyncAttrable
 
@@ -394,7 +394,7 @@ extension AsyncAttrable {
     }
 }
 
-extension Script: AsyncAttrable {}
+extension Script: @MainActor AsyncAttrable {}
 
 // MARK: - AutocapitalizeAttrable
 
@@ -426,7 +426,7 @@ extension AutocapitalizeAttrable {
     }
 }
 
-extension BaseActiveElement: AutocapitalizeAttrable {}
+extension BaseActiveElement: @MainActor AutocapitalizeAttrable {}
 
 // MARK: - AutocompleteAttrable
 
@@ -462,21 +462,21 @@ extension AutocompleteAttrable {
     }
 }
 
-extension Form: AutocompleteAttrable {}
-extension InputText: AutocompleteAttrable {}
-extension InputTel: AutocompleteAttrable {}
-extension InputEmail: AutocompleteAttrable {}
-extension InputPassword: AutocompleteAttrable {}
-extension InputSearch: AutocompleteAttrable {}
-extension InputURL: AutocompleteAttrable {}
-extension InputNumber: AutocompleteAttrable {}
-extension InputDateTime: AutocompleteAttrable {}
-extension InputDate: AutocompleteAttrable {}
-extension InputTime: AutocompleteAttrable {}
-extension InputWeek: AutocompleteAttrable {}
-extension InputMonth: AutocompleteAttrable {}
-extension Select: AutocompleteAttrable {}
-extension TextArea: AutocompleteAttrable {}
+extension Form: @MainActor AutocompleteAttrable {}
+extension InputText: @MainActor AutocompleteAttrable {}
+extension InputTel: @MainActor AutocompleteAttrable {}
+extension InputEmail: @MainActor AutocompleteAttrable {}
+extension InputPassword: @MainActor AutocompleteAttrable {}
+extension InputSearch: @MainActor AutocompleteAttrable {}
+extension InputURL: @MainActor AutocompleteAttrable {}
+extension InputNumber: @MainActor AutocompleteAttrable {}
+extension InputDateTime: @MainActor AutocompleteAttrable {}
+extension InputDate: @MainActor AutocompleteAttrable {}
+extension InputTime: @MainActor AutocompleteAttrable {}
+extension InputWeek: @MainActor AutocompleteAttrable {}
+extension InputMonth: @MainActor AutocompleteAttrable {}
+extension Select: @MainActor AutocompleteAttrable {}
+extension TextArea: @MainActor AutocompleteAttrable {}
 
 // MARK: - AutofocusAttrable
 
@@ -512,31 +512,31 @@ extension AutofocusAttrable {
     }
 }
 
-extension Button: AutofocusAttrable {}
-extension InputText: AutofocusAttrable {}
-extension InputTel: AutofocusAttrable {}
-extension InputEmail: AutofocusAttrable {}
-extension InputPassword: AutofocusAttrable {}
-extension InputSearch: AutofocusAttrable {}
-extension InputURL: AutofocusAttrable {}
-extension InputNumber: AutofocusAttrable {}
-extension InputRange: AutofocusAttrable {}
-extension InputImage: AutofocusAttrable {}
-extension InputButton: AutofocusAttrable {}
-extension InputSubmit: AutofocusAttrable {}
-extension InputReset: AutofocusAttrable {}
-extension InputHidden: AutofocusAttrable {}
-extension InputCheckbox: AutofocusAttrable {}
-extension InputRadio: AutofocusAttrable {}
-extension InputColor: AutofocusAttrable {}
-extension InputDateTime: AutofocusAttrable {}
-extension InputDate: AutofocusAttrable {}
-extension InputTime: AutofocusAttrable {}
-extension InputWeek: AutofocusAttrable {}
-extension InputMonth: AutofocusAttrable {}
-extension InputFile: AutofocusAttrable {}
-extension Select: AutofocusAttrable {}
-extension TextArea: AutofocusAttrable {}
+extension Button: @MainActor AutofocusAttrable {}
+extension InputText: @MainActor AutofocusAttrable {}
+extension InputTel: @MainActor AutofocusAttrable {}
+extension InputEmail: @MainActor AutofocusAttrable {}
+extension InputPassword: @MainActor AutofocusAttrable {}
+extension InputSearch: @MainActor AutofocusAttrable {}
+extension InputURL: @MainActor AutofocusAttrable {}
+extension InputNumber: @MainActor AutofocusAttrable {}
+extension InputRange: @MainActor AutofocusAttrable {}
+extension InputImage: @MainActor AutofocusAttrable {}
+extension InputButton: @MainActor AutofocusAttrable {}
+extension InputSubmit: @MainActor AutofocusAttrable {}
+extension InputReset: @MainActor AutofocusAttrable {}
+extension InputHidden: @MainActor AutofocusAttrable {}
+extension InputCheckbox: @MainActor AutofocusAttrable {}
+extension InputRadio: @MainActor AutofocusAttrable {}
+extension InputColor: @MainActor AutofocusAttrable {}
+extension InputDateTime: @MainActor AutofocusAttrable {}
+extension InputDate: @MainActor AutofocusAttrable {}
+extension InputTime: @MainActor AutofocusAttrable {}
+extension InputWeek: @MainActor AutofocusAttrable {}
+extension InputMonth: @MainActor AutofocusAttrable {}
+extension InputFile: @MainActor AutofocusAttrable {}
+extension Select: @MainActor AutofocusAttrable {}
+extension TextArea: @MainActor AutofocusAttrable {}
 
 // MARK: - AutoplayAttrable
 
@@ -572,8 +572,8 @@ extension AutoplayAttrable {
     }
 }
 
-extension Audio: AutoplayAttrable {}
-extension Video: AutoplayAttrable {}
+extension Audio: @MainActor AutoplayAttrable {}
+extension Video: @MainActor AutoplayAttrable {}
 
 // MARK: - BufferedAttrable
 
@@ -596,8 +596,8 @@ extension BufferedAttrable {
     }
 }
 
-extension Audio: BufferedAttrable {}
-extension Video: BufferedAttrable {}
+extension Audio: @MainActor BufferedAttrable {}
+extension Video: @MainActor BufferedAttrable {}
 
 // MARK: - CaptureAttrable
 
@@ -633,7 +633,7 @@ extension CaptureAttrable {
     }
 }
 
-extension InputFile: CaptureAttrable {}
+extension InputFile: @MainActor CaptureAttrable {}
 
 // MARK: - CharsetAttrable
 
@@ -677,8 +677,8 @@ extension CharsetAttrable {
     }
 }
 
-extension Meta: CharsetAttrable {}
-extension Script: CharsetAttrable{}
+extension Meta: @MainActor CharsetAttrable {}
+extension Script: @MainActor CharsetAttrable{}
 
 // MARK: - CheckedAttrable
 
@@ -714,8 +714,8 @@ extension CheckedAttrable {
     }
 }
 
-extension InputCheckbox: CheckedAttrable {}
-extension InputRadio: CheckedAttrable {}
+extension InputCheckbox: @MainActor CheckedAttrable {}
+extension InputRadio: @MainActor CheckedAttrable {}
 
 // MARK: - CiteAttrable
 
@@ -751,10 +751,10 @@ extension CiteAttrable {
     }
 }
 
-extension BlockQuote: CiteAttrable {}
-extension Del: CiteAttrable {}
-extension Ins: CiteAttrable {}
-extension Q: CiteAttrable {}
+extension BlockQuote: @MainActor CiteAttrable {}
+extension Del: @MainActor CiteAttrable {}
+extension Ins: @MainActor CiteAttrable {}
+extension Q: @MainActor CiteAttrable {}
 
 // MARK: - ClassAttrable
 
@@ -865,7 +865,7 @@ extension ClassAttrable {
     }
 }
 
-extension BaseElement: ClassAttrable {}
+extension BaseElement: @MainActor ClassAttrable {}
 
 // MARK: - ColsAttrable
 
@@ -901,7 +901,7 @@ extension ColsAttrable {
     }
 }
 
-extension TextArea: ColsAttrable {}
+extension TextArea: @MainActor ColsAttrable {}
 
 // MARK: - ColSpanAttrable
 
@@ -937,8 +937,8 @@ extension ColSpanAttrable {
     }
 }
 
-extension Td: ColSpanAttrable {}
-extension Th: ColSpanAttrable {}
+extension Td: @MainActor ColSpanAttrable {}
+extension Th: @MainActor ColSpanAttrable {}
 
 // MARK: - ContentAttrable
 
@@ -974,7 +974,7 @@ extension ContentAttrable {
     }
 }
 
-extension Meta: ContentAttrable {}
+extension Meta: @MainActor ContentAttrable {}
 
 // MARK: - PropertyAttrable
 
@@ -1010,7 +1010,7 @@ extension PropertyAttrable {
     }
 }
 
-extension Meta: PropertyAttrable {}
+extension Meta: @MainActor PropertyAttrable {}
 
 // MARK: - ContentEditableAttrable
 
@@ -1042,7 +1042,7 @@ extension ContentEditableAttrable {
     }
 }
 
-extension BaseElement: ContentEditableAttrable {}
+extension BaseElement: @MainActor ContentEditableAttrable {}
 
 // MARK: - ContextMenuAttrable
 
@@ -1084,7 +1084,7 @@ extension ContextMenuAttrable {
     }
 }
 
-extension BaseElement: ContextMenuAttrable {}
+extension BaseElement: @MainActor ContextMenuAttrable {}
 
 // MARK: - ControlsAttrable
 
@@ -1120,8 +1120,8 @@ extension ControlsAttrable {
     }
 }
 
-extension Audio: ControlsAttrable {}
-extension Video: ControlsAttrable {}
+extension Audio: @MainActor ControlsAttrable {}
+extension Video: @MainActor ControlsAttrable {}
 
 // MARK: - CoordsAttrable
 
@@ -1179,7 +1179,7 @@ extension CoordsAttrable {
     }
 }
 
-extension Area: CoordsAttrable {}
+extension Area: @MainActor CoordsAttrable {}
 
 // MARK: - CrossOriginAttrable
 
@@ -1215,11 +1215,11 @@ extension CrossOriginAttrable {
     }
 }
 
-extension Audio: CrossOriginAttrable {}
-extension Img: CrossOriginAttrable {}
-extension Link: CrossOriginAttrable {}
-extension Script: CrossOriginAttrable {}
-extension Video: CrossOriginAttrable {}
+extension Audio: @MainActor CrossOriginAttrable {}
+extension Img: @MainActor CrossOriginAttrable {}
+extension Link: @MainActor CrossOriginAttrable {}
+extension Script: @MainActor CrossOriginAttrable {}
+extension Video: @MainActor CrossOriginAttrable {}
 
 // MARK: - DateTimeAttrable
 
@@ -1255,9 +1255,9 @@ extension DateTimeAttrable {
     }
 }
 
-extension Del: DateTimeAttrable {}
-extension Ins: DateTimeAttrable {}
-extension Time: DateTimeAttrable {}
+extension Del: @MainActor DateTimeAttrable {}
+extension Ins: @MainActor DateTimeAttrable {}
+extension Time: @MainActor DateTimeAttrable {}
 
 // MARK: - DecodingAttrable
 
@@ -1293,7 +1293,7 @@ extension DecodingAttrable {
     }
 }
 
-extension Img: DecodingAttrable {}
+extension Img: @MainActor DecodingAttrable {}
 
 // MARK: - DefaultAttrable
 
@@ -1329,7 +1329,7 @@ extension DefaultAttrable {
     }
 }
 
-extension Track: DefaultAttrable {}
+extension Track: @MainActor DefaultAttrable {}
 
 // MARK: - DeferAttrable
 
@@ -1365,7 +1365,7 @@ extension DeferAttrable {
     }
 }
 
-extension Script: DeferAttrable {}
+extension Script: @MainActor DeferAttrable {}
 
 // MARK: - DirAttrable
 
@@ -1397,7 +1397,7 @@ extension DirAttrable {
     }
 }
 
-extension BaseElement: DirAttrable {}
+extension BaseElement: @MainActor DirAttrable {}
 
 // MARK: - DisabledAttrable
 
@@ -1435,35 +1435,35 @@ extension DisabledAttrable {
     }
 }
 
-extension Button: DisabledAttrable {}
-extension FieldSet: DisabledAttrable {}
-extension InputText: DisabledAttrable {}
-extension InputTel: DisabledAttrable {}
-extension InputEmail: DisabledAttrable {}
-extension InputPassword: DisabledAttrable {}
-extension InputSearch: DisabledAttrable {}
-extension InputURL: DisabledAttrable {}
-extension InputNumber: DisabledAttrable {}
-extension InputRange: DisabledAttrable {}
-extension InputImage: DisabledAttrable {}
-extension InputButton: DisabledAttrable {}
-extension InputSubmit: DisabledAttrable {}
-extension InputReset: DisabledAttrable {}
-extension InputHidden: DisabledAttrable {}
-extension InputCheckbox: DisabledAttrable {}
-extension InputRadio: DisabledAttrable {}
-extension InputColor: DisabledAttrable {}
-extension InputDateTime: DisabledAttrable {}
-extension InputDate: DisabledAttrable {}
-extension InputTime: DisabledAttrable {}
-extension InputWeek: DisabledAttrable {}
-extension InputMonth: DisabledAttrable {}
-extension InputFile: DisabledAttrable {}
-extension OptGroup: DisabledAttrable {}
-extension Option: DisabledAttrable {}
-extension Select: DisabledAttrable {}
-extension Style: DisabledAttrable {}
-extension TextArea: DisabledAttrable {}
+extension Button: @MainActor DisabledAttrable {}
+extension FieldSet: @MainActor DisabledAttrable {}
+extension InputText: @MainActor DisabledAttrable {}
+extension InputTel: @MainActor DisabledAttrable {}
+extension InputEmail: @MainActor DisabledAttrable {}
+extension InputPassword: @MainActor DisabledAttrable {}
+extension InputSearch: @MainActor DisabledAttrable {}
+extension InputURL: @MainActor DisabledAttrable {}
+extension InputNumber: @MainActor DisabledAttrable {}
+extension InputRange: @MainActor DisabledAttrable {}
+extension InputImage: @MainActor DisabledAttrable {}
+extension InputButton: @MainActor DisabledAttrable {}
+extension InputSubmit: @MainActor DisabledAttrable {}
+extension InputReset: @MainActor DisabledAttrable {}
+extension InputHidden: @MainActor DisabledAttrable {}
+extension InputCheckbox: @MainActor DisabledAttrable {}
+extension InputRadio: @MainActor DisabledAttrable {}
+extension InputColor: @MainActor DisabledAttrable {}
+extension InputDateTime: @MainActor DisabledAttrable {}
+extension InputDate: @MainActor DisabledAttrable {}
+extension InputTime: @MainActor DisabledAttrable {}
+extension InputWeek: @MainActor DisabledAttrable {}
+extension InputMonth: @MainActor DisabledAttrable {}
+extension InputFile: @MainActor DisabledAttrable {}
+extension OptGroup: @MainActor DisabledAttrable {}
+extension Option: @MainActor DisabledAttrable {}
+extension Select: @MainActor DisabledAttrable {}
+extension Style: @MainActor DisabledAttrable {}
+extension TextArea: @MainActor DisabledAttrable {}
 
 // MARK: - DownloadAttrable
 
@@ -1499,8 +1499,8 @@ extension DownloadAttrable {
     }
 }
 
-extension A: DownloadAttrable {}
-extension Area: DownloadAttrable {}
+extension A: @MainActor DownloadAttrable {}
+extension Area: @MainActor DownloadAttrable {}
 
 // MARK: - DraggableAttrable
 
@@ -1532,7 +1532,7 @@ extension DraggableAttrable {
     }
 }
 
-extension BaseElement: DraggableAttrable {}
+extension BaseElement: @MainActor DraggableAttrable {}
 
 // MARK: - EncTypeAttrable
 
@@ -1568,7 +1568,7 @@ extension EncTypeAttrable {
     }
 }
 
-extension Form: EncTypeAttrable {}
+extension Form: @MainActor EncTypeAttrable {}
 
 // MARK: - EnterKeyHintAttrable
 
@@ -1602,7 +1602,7 @@ extension EnterKeyHintAttrable {
     }
 }
 
-extension BaseElement: EnterKeyHintAttrable {} // should be on TextArea and `contenteditable`
+extension BaseElement: @MainActor EnterKeyHintAttrable {} // should be on TextArea and `contenteditable`
 
 // MARK: - ForAttrable
 
@@ -1688,8 +1688,8 @@ extension ForAttrable {
     }
 }
 
-extension Label: ForAttrable {}
-extension Output: ForAttrable {}
+extension Label: @MainActor ForAttrable {}
+extension Output: @MainActor ForAttrable {}
 
 // MARK: - FormActionAttrable
 
@@ -1725,9 +1725,9 @@ extension FormActionAttrable {
     }
 }
 
-extension Button: FormActionAttrable {}
-extension InputSubmit: FormActionAttrable {}
-extension InputImage: FormActionAttrable {}
+extension Button: @MainActor FormActionAttrable {}
+extension InputSubmit: @MainActor FormActionAttrable {}
+extension InputImage: @MainActor FormActionAttrable {}
 
 // MARK: - FormAttrable
 
@@ -1793,37 +1793,37 @@ extension FormAttrable {
     }
 }
 
-extension Button: FormAttrable {}
-extension FieldSet: FormAttrable {}
-extension InputText: FormAttrable {}
-extension InputTel: FormAttrable {}
-extension InputEmail: FormAttrable {}
-extension InputPassword: FormAttrable {}
-extension InputSearch: FormAttrable {}
-extension InputURL: FormAttrable {}
-extension InputNumber: FormAttrable {}
-extension InputRange: FormAttrable {}
-extension InputImage: FormAttrable {}
-extension InputButton: FormAttrable {}
-extension InputSubmit: FormAttrable {}
-extension InputReset: FormAttrable {}
-extension InputHidden: FormAttrable {}
-extension InputCheckbox: FormAttrable {}
-extension InputRadio: FormAttrable {}
-extension InputColor: FormAttrable {}
-extension InputDateTime: FormAttrable {}
-extension InputDate: FormAttrable {}
-extension InputTime: FormAttrable {}
-extension InputWeek: FormAttrable {}
-extension InputMonth: FormAttrable {}
-extension InputFile: FormAttrable {}
-extension Label: FormAttrable {}
-extension Meter: FormAttrable {}
-extension Object: FormAttrable {}
-extension Output: FormAttrable {}
-extension Progress: FormAttrable {}
-extension Select: FormAttrable {}
-extension TextArea: FormAttrable {}
+extension Button: @MainActor FormAttrable {}
+extension FieldSet: @MainActor FormAttrable {}
+extension InputText: @MainActor FormAttrable {}
+extension InputTel: @MainActor FormAttrable {}
+extension InputEmail: @MainActor FormAttrable {}
+extension InputPassword: @MainActor FormAttrable {}
+extension InputSearch: @MainActor FormAttrable {}
+extension InputURL: @MainActor FormAttrable {}
+extension InputNumber: @MainActor FormAttrable {}
+extension InputRange: @MainActor FormAttrable {}
+extension InputImage: @MainActor FormAttrable {}
+extension InputButton: @MainActor FormAttrable {}
+extension InputSubmit: @MainActor FormAttrable {}
+extension InputReset: @MainActor FormAttrable {}
+extension InputHidden: @MainActor FormAttrable {}
+extension InputCheckbox: @MainActor FormAttrable {}
+extension InputRadio: @MainActor FormAttrable {}
+extension InputColor: @MainActor FormAttrable {}
+extension InputDateTime: @MainActor FormAttrable {}
+extension InputDate: @MainActor FormAttrable {}
+extension InputTime: @MainActor FormAttrable {}
+extension InputWeek: @MainActor FormAttrable {}
+extension InputMonth: @MainActor FormAttrable {}
+extension InputFile: @MainActor FormAttrable {}
+extension Label: @MainActor FormAttrable {}
+extension Meter: @MainActor FormAttrable {}
+extension Object: @MainActor FormAttrable {}
+extension Output: @MainActor FormAttrable {}
+extension Progress: @MainActor FormAttrable {}
+extension Select: @MainActor FormAttrable {}
+extension TextArea: @MainActor FormAttrable {}
 
 // MARK: - FormEncTypeAttrable
 
@@ -1859,9 +1859,9 @@ extension FormEncTypeAttrable {
     }
 }
 
-extension Button: FormEncTypeAttrable {}
-extension InputSubmit: FormEncTypeAttrable {}
-extension InputImage: FormEncTypeAttrable {}
+extension Button: @MainActor FormEncTypeAttrable {}
+extension InputSubmit: @MainActor FormEncTypeAttrable {}
+extension InputImage: @MainActor FormEncTypeAttrable {}
 
 // MARK: - FormMethodAttrable
 
@@ -1901,9 +1901,9 @@ extension FormMethodAttrable {
     }
 }
 
-extension Button: FormMethodAttrable {}
-extension InputSubmit: FormMethodAttrable {}
-extension InputImage: FormMethodAttrable {}
+extension Button: @MainActor FormMethodAttrable {}
+extension InputSubmit: @MainActor FormMethodAttrable {}
+extension InputImage: @MainActor FormMethodAttrable {}
 
 // MARK: - FormNoValidateAttrable
 
@@ -1941,8 +1941,8 @@ extension FormNoValidateAttrable {
     }
 }
 
-extension Button: FormNoValidateAttrable {}
-extension Form: FormNoValidateAttrable {}
+extension Button: @MainActor FormNoValidateAttrable {}
+extension Form: @MainActor FormNoValidateAttrable {}
 
 // MARK: - FormTargetAttrable
 
@@ -1984,9 +1984,9 @@ extension FormTargetAttrable {
     }
 }
 
-extension Button: FormTargetAttrable {}
-extension InputSubmit: FormTargetAttrable {}
-extension InputImage: FormTargetAttrable {}
+extension Button: @MainActor FormTargetAttrable {}
+extension InputSubmit: @MainActor FormTargetAttrable {}
+extension InputImage: @MainActor FormTargetAttrable {}
 
 // MARK: - HeadersAttrable
 
@@ -2022,8 +2022,8 @@ extension HeadersAttrable {
     }
 }
 
-extension Td: HeadersAttrable {}
-extension Th: HeadersAttrable{}
+extension Td: @MainActor HeadersAttrable {}
+extension Th: @MainActor HeadersAttrable{}
 
 // MARK: - HiddenAttrable
 
@@ -2055,7 +2055,7 @@ extension HiddenAttrable {
     }
 }
 
-extension BaseElement: HiddenAttrable {}
+extension BaseElement: @MainActor HiddenAttrable {}
 
 // MARK: - HighAttrable
 
@@ -2091,7 +2091,7 @@ extension HighAttrable {
     }
 }
 
-extension Meter: HighAttrable {}
+extension Meter: @MainActor HighAttrable {}
 
 // MARK: - HrefAttrable
 
@@ -2127,10 +2127,10 @@ extension HrefAttrable {
     }
 }
 
-extension A: HrefAttrable {}
-extension Area: HrefAttrable {}
-extension Base: HrefAttrable {}
-extension Link: HrefAttrable {}
+extension A: @MainActor HrefAttrable {}
+extension Area: @MainActor HrefAttrable {}
+extension Base: @MainActor HrefAttrable {}
+extension Link: @MainActor HrefAttrable {}
 
 // MARK: - HrefLangAttrable
 
@@ -2166,9 +2166,9 @@ extension HrefLangAttrable {
     }
 }
 
-extension A: HrefLangAttrable {}
-extension Area: HrefLangAttrable {}
-extension Link: HrefLangAttrable {}
+extension A: @MainActor HrefLangAttrable {}
+extension Area: @MainActor HrefLangAttrable {}
+extension Link: @MainActor HrefLangAttrable {}
 
 // MARK: - HttpEquivAttrable
 
@@ -2204,7 +2204,7 @@ extension HttpEquivAttrable {
     }
 }
 
-extension Meta: HttpEquivAttrable {}
+extension Meta: @MainActor HttpEquivAttrable {}
 
 // MARK: - IdAttrable
 
@@ -2237,7 +2237,7 @@ extension IdAttrable {
     }
 }
 
-extension BaseElement: IdAttrable {}
+extension BaseElement: @MainActor IdAttrable {}
 
 // MARK: - InputModeAttrable
 
@@ -2279,19 +2279,19 @@ extension InputModeAttrable {
     }
 }
 
-extension InputText: InputModeAttrable {}
-extension InputTel: InputModeAttrable {}
-extension InputEmail: InputModeAttrable {}
-extension InputPassword: InputModeAttrable {}
-extension InputSearch: InputModeAttrable {}
-extension InputURL: InputModeAttrable {}
-extension InputNumber: InputModeAttrable {}
-extension InputDateTime: InputModeAttrable {}
-extension InputDate: InputModeAttrable {}
-extension InputTime: InputModeAttrable {}
-extension InputWeek: InputModeAttrable {}
-extension InputMonth: InputModeAttrable {}
-extension TextArea: InputModeAttrable {}
+extension InputText: @MainActor InputModeAttrable {}
+extension InputTel: @MainActor InputModeAttrable {}
+extension InputEmail: @MainActor InputModeAttrable {}
+extension InputPassword: @MainActor InputModeAttrable {}
+extension InputSearch: @MainActor InputModeAttrable {}
+extension InputURL: @MainActor InputModeAttrable {}
+extension InputNumber: @MainActor InputModeAttrable {}
+extension InputDateTime: @MainActor InputModeAttrable {}
+extension InputDate: @MainActor InputModeAttrable {}
+extension InputTime: @MainActor InputModeAttrable {}
+extension InputWeek: @MainActor InputModeAttrable {}
+extension InputMonth: @MainActor InputModeAttrable {}
+extension TextArea: @MainActor InputModeAttrable {}
 
 // MARK: - IntegrityAttrable
 
@@ -2327,8 +2327,8 @@ extension IntegrityAttrable {
     }
 }
 
-extension Link: IntegrityAttrable {}
-extension Script: IntegrityAttrable {}
+extension Link: @MainActor IntegrityAttrable {}
+extension Script: @MainActor IntegrityAttrable {}
 
 // MARK: - ItemPropAttrable
 
@@ -2360,7 +2360,7 @@ extension ItemPropAttrable {
     }
 }
 
-extension BaseElement: ItemPropAttrable {}
+extension BaseElement: @MainActor ItemPropAttrable {}
 
 // MARK: - KindAttrable
 
@@ -2396,7 +2396,7 @@ extension KindAttrable {
     }
 }
 
-extension Track: KindAttrable {}
+extension Track: @MainActor KindAttrable {}
 
 // MARK: - LabelAttrable
 
@@ -2432,9 +2432,9 @@ extension LabelAttrable {
     }
 }
 
-extension OptGroup: LabelAttrable {}
-extension Option: LabelAttrable {}
-extension Track: LabelAttrable {}
+extension OptGroup: @MainActor LabelAttrable {}
+extension Option: @MainActor LabelAttrable {}
+extension Track: @MainActor LabelAttrable {}
 
 // MARK: - LangAttrable
 
@@ -2466,7 +2466,7 @@ extension LangAttrable {
     }
 }
 
-extension BaseElement: LangAttrable {}
+extension BaseElement: @MainActor LangAttrable {}
 
 // MARK: - LanguageAttrable
 
@@ -2498,7 +2498,7 @@ extension LanguageAttrable {
     }
 }
 
-extension Script: LanguageAttrable {}
+extension Script: @MainActor LanguageAttrable {}
 
 // MARK: - ListAttrable
 
@@ -2560,8 +2560,8 @@ extension ListAttrable {
     }
 }
 
-extension Input: ListAttrable {}
-extension InputList: ListAttrable {}
+extension Input: @MainActor ListAttrable {}
+extension InputList: @MainActor ListAttrable {}
 
 // MARK: - LoadingAttrable
 
@@ -2599,8 +2599,8 @@ extension LoadingAttrable {
     }
 }
 
-extension Img: LoadingAttrable {}
-extension IFrame: LoadingAttrable {}
+extension Img: @MainActor LoadingAttrable {}
+extension IFrame: @MainActor LoadingAttrable {}
 
 // MARK: - LoopAttrable
 
@@ -2636,8 +2636,8 @@ extension LoopAttrable {
     }
 }
 
-extension Audio: LoopAttrable {}
-extension Video: LoopAttrable {}
+extension Audio: @MainActor LoopAttrable {}
+extension Video: @MainActor LoopAttrable {}
 
 // MARK: - LowAttrable
 
@@ -2673,7 +2673,7 @@ extension LowAttrable {
     }
 }
 
-extension Meter: LowAttrable {}
+extension Meter: @MainActor LowAttrable {}
 
 // MARK: - MaxAttrable
 
@@ -2708,10 +2708,10 @@ extension MaxAttrable {
         return self
     }
 }
-extension Meter: MaxAttrable {}
-extension Progress: MaxAttrable {}
-extension InputNumber: MaxAttrable {}
-extension InputRange: MaxAttrable {}
+extension Meter: @MainActor MaxAttrable {}
+extension Progress: @MainActor MaxAttrable {}
+extension InputNumber: @MainActor MaxAttrable {}
+extension InputRange: @MainActor MaxAttrable {}
 
 public protocol MaxDateAttrable: DOMElement {
     @discardableResult
@@ -2744,11 +2744,11 @@ extension MaxDateAttrable {
         return self
     }
 }
-extension InputDateTime: MaxDateAttrable {}
-extension InputDate: MaxDateAttrable {}
-extension InputTime: MaxDateAttrable {}
-extension InputWeek: MaxDateAttrable {}
-extension InputMonth: MaxDateAttrable {}
+extension InputDateTime: @MainActor MaxDateAttrable {}
+extension InputDate: @MainActor MaxDateAttrable {}
+extension InputTime: @MainActor MaxDateAttrable {}
+extension InputWeek: @MainActor MaxDateAttrable {}
+extension InputMonth: @MainActor MaxDateAttrable {}
 
 // MARK: - MaxLengthAttrable
 
@@ -2784,12 +2784,12 @@ extension MaxLengthAttrable {
     }
 }
 
-extension InputText: MaxLengthAttrable {}
-extension InputTel: MaxLengthAttrable {}
-extension InputPassword: MaxLengthAttrable {}
-extension InputSearch: MaxLengthAttrable {}
-extension InputURL: MaxLengthAttrable {}
-extension TextArea: MaxLengthAttrable {}
+extension InputText: @MainActor MaxLengthAttrable {}
+extension InputTel: @MainActor MaxLengthAttrable {}
+extension InputPassword: @MainActor MaxLengthAttrable {}
+extension InputSearch: @MainActor MaxLengthAttrable {}
+extension InputURL: @MainActor MaxLengthAttrable {}
+extension TextArea: @MainActor MaxLengthAttrable {}
 
 // MARK: - MethodAttrable
 
@@ -2827,7 +2827,7 @@ extension MethodAttrable {
     }
 }
 
-extension Form: MethodAttrable {}
+extension Form: @MainActor MethodAttrable {}
 
 // MARK: - MinAttrable
 
@@ -2862,9 +2862,9 @@ extension MinAttrable {
         return self
     }
 }
-extension Meter: MinAttrable {}
-extension InputNumber: MinAttrable {}
-extension InputRange: MinAttrable {}
+extension Meter: @MainActor MinAttrable {}
+extension InputNumber: @MainActor MinAttrable {}
+extension InputRange: @MainActor MinAttrable {}
 
 public protocol MinDateAttrable: DOMElement {
     @discardableResult
@@ -2886,11 +2886,11 @@ extension MinDateAttrable {
         return self
     }
 }
-extension InputDateTime: MinDateAttrable {}
-extension InputDate: MinDateAttrable {}
-extension InputTime: MinDateAttrable {}
-extension InputWeek: MinDateAttrable {}
-extension InputMonth: MinDateAttrable {}
+extension InputDateTime: @MainActor MinDateAttrable {}
+extension InputDate: @MainActor MinDateAttrable {}
+extension InputTime: @MainActor MinDateAttrable {}
+extension InputWeek: @MainActor MinDateAttrable {}
+extension InputMonth: @MainActor MinDateAttrable {}
 
 // MARK: - MinLengthAttrable
 
@@ -2926,12 +2926,12 @@ extension MinLengthAttrable {
     }
 }
 
-extension InputText: MinLengthAttrable {}
-extension InputTel: MinLengthAttrable {}
-extension InputPassword: MinLengthAttrable {}
-extension InputSearch: MinLengthAttrable {}
-extension InputURL: MinLengthAttrable {}
-extension TextArea: MinLengthAttrable {}
+extension InputText: @MainActor MinLengthAttrable {}
+extension InputTel: @MainActor MinLengthAttrable {}
+extension InputPassword: @MainActor MinLengthAttrable {}
+extension InputSearch: @MainActor MinLengthAttrable {}
+extension InputURL: @MainActor MinLengthAttrable {}
+extension TextArea: @MainActor MinLengthAttrable {}
 
 // MARK: - MultipleAttrable
 
@@ -2967,9 +2967,9 @@ extension MultipleAttrable {
     }
 }
 
-extension InputEmail: MultipleAttrable {}
-extension InputFile: MultipleAttrable {}
-extension Select: MultipleAttrable {}
+extension InputEmail: @MainActor MultipleAttrable {}
+extension InputFile: @MainActor MultipleAttrable {}
+extension Select: @MainActor MultipleAttrable {}
 
 // MARK: - MutedAttrable
 
@@ -3005,8 +3005,8 @@ extension MutedAttrable {
     }
 }
 
-extension Audio: MutedAttrable {}
-extension Video: MutedAttrable {}
+extension Audio: @MainActor MutedAttrable {}
+extension Video: @MainActor MutedAttrable {}
 
 // MARK: - NameAttrable
 
@@ -3044,39 +3044,39 @@ extension NameAttrable {
     }
 }
 
-extension Button: NameAttrable {}
-extension Form: NameAttrable {}
-extension FieldSet: NameAttrable {}
-extension IFrame: NameAttrable {}
-extension InputText: NameAttrable {}
-extension InputTel: NameAttrable {}
-extension InputEmail: NameAttrable {}
-extension InputPassword: NameAttrable {}
-extension InputSearch: NameAttrable {}
-extension InputURL: NameAttrable {}
-extension InputNumber: NameAttrable {}
-extension InputRange: NameAttrable {}
-extension InputImage: NameAttrable {}
-extension InputButton: NameAttrable {}
-extension InputSubmit: NameAttrable {}
-extension InputReset: NameAttrable {}
-extension InputHidden: NameAttrable {}
-extension InputCheckbox: NameAttrable {}
-extension InputRadio: NameAttrable {}
-extension InputColor: NameAttrable {}
-extension InputDateTime: NameAttrable {}
-extension InputDate: NameAttrable {}
-extension InputTime: NameAttrable {}
-extension InputWeek: NameAttrable {}
-extension InputMonth: NameAttrable {}
-extension InputFile: NameAttrable {}
-extension Object: NameAttrable {}
-extension Output: NameAttrable {}
-extension Select: NameAttrable {}
-extension TextArea: NameAttrable {}
-extension Map: NameAttrable {}
-extension Meta: NameAttrable {}
-extension Param: NameAttrable {}
+extension Button: @MainActor NameAttrable {}
+extension Form: @MainActor NameAttrable {}
+extension FieldSet: @MainActor NameAttrable {}
+extension IFrame: @MainActor NameAttrable {}
+extension InputText: @MainActor NameAttrable {}
+extension InputTel: @MainActor NameAttrable {}
+extension InputEmail: @MainActor NameAttrable {}
+extension InputPassword: @MainActor NameAttrable {}
+extension InputSearch: @MainActor NameAttrable {}
+extension InputURL: @MainActor NameAttrable {}
+extension InputNumber: @MainActor NameAttrable {}
+extension InputRange: @MainActor NameAttrable {}
+extension InputImage: @MainActor NameAttrable {}
+extension InputButton: @MainActor NameAttrable {}
+extension InputSubmit: @MainActor NameAttrable {}
+extension InputReset: @MainActor NameAttrable {}
+extension InputHidden: @MainActor NameAttrable {}
+extension InputCheckbox: @MainActor NameAttrable {}
+extension InputRadio: @MainActor NameAttrable {}
+extension InputColor: @MainActor NameAttrable {}
+extension InputDateTime: @MainActor NameAttrable {}
+extension InputDate: @MainActor NameAttrable {}
+extension InputTime: @MainActor NameAttrable {}
+extension InputWeek: @MainActor NameAttrable {}
+extension InputMonth: @MainActor NameAttrable {}
+extension InputFile: @MainActor NameAttrable {}
+extension Object: @MainActor NameAttrable {}
+extension Output: @MainActor NameAttrable {}
+extension Select: @MainActor NameAttrable {}
+extension TextArea: @MainActor NameAttrable {}
+extension Map: @MainActor NameAttrable {}
+extension Meta: @MainActor NameAttrable {}
+extension Param: @MainActor NameAttrable {}
 
 // MARK: - NoValidateAttrable
 
@@ -3114,7 +3114,7 @@ extension NoValidateAttrable {
     }
 }
 
-extension Form: NoValidateAttrable {}
+extension Form: @MainActor NoValidateAttrable {}
 
 // MARK: - OpenAttrable
 
@@ -3150,7 +3150,7 @@ extension OpenAttrable {
     }
 }
 
-extension Details: OpenAttrable {}
+extension Details: @MainActor OpenAttrable {}
 
 // MARK: - OptimumAttrable
 
@@ -3186,7 +3186,7 @@ extension OptimumAttrable {
     }
 }
 
-extension Meter: OptimumAttrable {}
+extension Meter: @MainActor OptimumAttrable {}
 
 // MARK: - PatternAttrable
 
@@ -3222,9 +3222,9 @@ extension PatternAttrable {
     }
 }
 
-extension InputText: PatternAttrable {}
-extension InputTel: PatternAttrable {}
-extension InputPassword: PatternAttrable {}
+extension InputText: @MainActor PatternAttrable {}
+extension InputTel: @MainActor PatternAttrable {}
+extension InputPassword: @MainActor PatternAttrable {}
 
 // MARK: - PingAttrable
 
@@ -3296,8 +3296,8 @@ extension PingAttrable {
     }
 }
 
-extension A: PingAttrable {}
-extension Area: PingAttrable {}
+extension A: @MainActor PingAttrable {}
+extension Area: @MainActor PingAttrable {}
 
 // MARK: - PlaceholderAttrable
 
@@ -3333,19 +3333,19 @@ extension PlaceholderAttrable {
     }
 }
 
-extension InputText: PlaceholderAttrable {}
-extension InputTel: PlaceholderAttrable {}
-extension InputEmail: PlaceholderAttrable {}
-extension InputPassword: PlaceholderAttrable {}
-extension InputSearch: PlaceholderAttrable {}
-extension InputURL: PlaceholderAttrable {}
-extension InputNumber: PlaceholderAttrable {}
-extension InputDateTime: PlaceholderAttrable {}
-extension InputDate: PlaceholderAttrable {}
-extension InputTime: PlaceholderAttrable {}
-extension InputWeek: PlaceholderAttrable {}
-extension InputMonth: PlaceholderAttrable {}
-extension TextArea: PlaceholderAttrable {}
+extension InputText: @MainActor PlaceholderAttrable {}
+extension InputTel: @MainActor PlaceholderAttrable {}
+extension InputEmail: @MainActor PlaceholderAttrable {}
+extension InputPassword: @MainActor PlaceholderAttrable {}
+extension InputSearch: @MainActor PlaceholderAttrable {}
+extension InputURL: @MainActor PlaceholderAttrable {}
+extension InputNumber: @MainActor PlaceholderAttrable {}
+extension InputDateTime: @MainActor PlaceholderAttrable {}
+extension InputDate: @MainActor PlaceholderAttrable {}
+extension InputTime: @MainActor PlaceholderAttrable {}
+extension InputWeek: @MainActor PlaceholderAttrable {}
+extension InputMonth: @MainActor PlaceholderAttrable {}
+extension TextArea: @MainActor PlaceholderAttrable {}
 
 // MARK: - PosterAttrable
 
@@ -3381,7 +3381,7 @@ extension PosterAttrable {
     }
 }
 
-extension Video: PosterAttrable {}
+extension Video: @MainActor PosterAttrable {}
 
 // MARK: - PreloadAttrable
 
@@ -3417,8 +3417,8 @@ extension PreloadAttrable {
     }
 }
 
-extension Audio: PreloadAttrable {}
-extension Video: PreloadAttrable {}
+extension Audio: @MainActor PreloadAttrable {}
+extension Video: @MainActor PreloadAttrable {}
 
 // MARK: - ReadOnlyAttrable
 
@@ -3454,29 +3454,29 @@ extension ReadOnlyAttrable {
     }
 }
 
-extension InputText: ReadOnlyAttrable {}
-extension InputTel: ReadOnlyAttrable {}
-extension InputEmail: ReadOnlyAttrable {}
-extension InputPassword: ReadOnlyAttrable {}
-extension InputSearch: ReadOnlyAttrable {}
-extension InputURL: ReadOnlyAttrable {}
-extension InputNumber: ReadOnlyAttrable {}
-extension InputRange: ReadOnlyAttrable {}
-extension InputImage: ReadOnlyAttrable {}
-extension InputButton: ReadOnlyAttrable {}
-extension InputSubmit: ReadOnlyAttrable {}
-extension InputReset: ReadOnlyAttrable {}
-extension InputHidden: ReadOnlyAttrable {}
-extension InputCheckbox: ReadOnlyAttrable {}
-extension InputRadio: ReadOnlyAttrable {}
-extension InputColor: ReadOnlyAttrable {}
-extension InputDateTime: ReadOnlyAttrable {}
-extension InputDate: ReadOnlyAttrable {}
-extension InputTime: ReadOnlyAttrable {}
-extension InputWeek: ReadOnlyAttrable {}
-extension InputMonth: ReadOnlyAttrable {}
-extension InputFile: ReadOnlyAttrable {}
-extension TextArea: ReadOnlyAttrable {}
+extension InputText: @MainActor ReadOnlyAttrable {}
+extension InputTel: @MainActor ReadOnlyAttrable {}
+extension InputEmail: @MainActor ReadOnlyAttrable {}
+extension InputPassword: @MainActor ReadOnlyAttrable {}
+extension InputSearch: @MainActor ReadOnlyAttrable {}
+extension InputURL: @MainActor ReadOnlyAttrable {}
+extension InputNumber: @MainActor ReadOnlyAttrable {}
+extension InputRange: @MainActor ReadOnlyAttrable {}
+extension InputImage: @MainActor ReadOnlyAttrable {}
+extension InputButton: @MainActor ReadOnlyAttrable {}
+extension InputSubmit: @MainActor ReadOnlyAttrable {}
+extension InputReset: @MainActor ReadOnlyAttrable {}
+extension InputHidden: @MainActor ReadOnlyAttrable {}
+extension InputCheckbox: @MainActor ReadOnlyAttrable {}
+extension InputRadio: @MainActor ReadOnlyAttrable {}
+extension InputColor: @MainActor ReadOnlyAttrable {}
+extension InputDateTime: @MainActor ReadOnlyAttrable {}
+extension InputDate: @MainActor ReadOnlyAttrable {}
+extension InputTime: @MainActor ReadOnlyAttrable {}
+extension InputWeek: @MainActor ReadOnlyAttrable {}
+extension InputMonth: @MainActor ReadOnlyAttrable {}
+extension InputFile: @MainActor ReadOnlyAttrable {}
+extension TextArea: @MainActor ReadOnlyAttrable {}
 
 // MARK: - RelAttrable
 
@@ -3512,9 +3512,9 @@ extension RelAttrable {
     }
 }
 
-extension A: RelAttrable {}
-extension Area: RelAttrable {}
-extension Link: RelAttrable {}
+extension A: @MainActor RelAttrable {}
+extension Area: @MainActor RelAttrable {}
+extension Link: @MainActor RelAttrable {}
 
 // MARK: - RequiredAttrable
 
@@ -3550,30 +3550,30 @@ extension RequiredAttrable {
     }
 }
 
-extension InputText: RequiredAttrable {}
-extension InputTel: RequiredAttrable {}
-extension InputEmail: RequiredAttrable {}
-extension InputPassword: RequiredAttrable {}
-extension InputSearch: RequiredAttrable {}
-extension InputURL: RequiredAttrable {}
-extension InputNumber: RequiredAttrable {}
-extension InputRange: RequiredAttrable {}
-extension InputImage: RequiredAttrable {}
-extension InputButton: RequiredAttrable {}
-extension InputSubmit: RequiredAttrable {}
-extension InputReset: RequiredAttrable {}
-extension InputHidden: RequiredAttrable {}
-extension InputCheckbox: RequiredAttrable {}
-extension InputRadio: RequiredAttrable {}
-extension InputColor: RequiredAttrable {}
-extension InputDateTime: RequiredAttrable {}
-extension InputDate: RequiredAttrable {}
-extension InputTime: RequiredAttrable {}
-extension InputWeek: RequiredAttrable {}
-extension InputMonth: RequiredAttrable {}
-extension InputFile: RequiredAttrable {}
-extension Select: RequiredAttrable {}
-extension TextArea: RequiredAttrable {}
+extension InputText: @MainActor RequiredAttrable {}
+extension InputTel: @MainActor RequiredAttrable {}
+extension InputEmail: @MainActor RequiredAttrable {}
+extension InputPassword: @MainActor RequiredAttrable {}
+extension InputSearch: @MainActor RequiredAttrable {}
+extension InputURL: @MainActor RequiredAttrable {}
+extension InputNumber: @MainActor RequiredAttrable {}
+extension InputRange: @MainActor RequiredAttrable {}
+extension InputImage: @MainActor RequiredAttrable {}
+extension InputButton: @MainActor RequiredAttrable {}
+extension InputSubmit: @MainActor RequiredAttrable {}
+extension InputReset: @MainActor RequiredAttrable {}
+extension InputHidden: @MainActor RequiredAttrable {}
+extension InputCheckbox: @MainActor RequiredAttrable {}
+extension InputRadio: @MainActor RequiredAttrable {}
+extension InputColor: @MainActor RequiredAttrable {}
+extension InputDateTime: @MainActor RequiredAttrable {}
+extension InputDate: @MainActor RequiredAttrable {}
+extension InputTime: @MainActor RequiredAttrable {}
+extension InputWeek: @MainActor RequiredAttrable {}
+extension InputMonth: @MainActor RequiredAttrable {}
+extension InputFile: @MainActor RequiredAttrable {}
+extension Select: @MainActor RequiredAttrable {}
+extension TextArea: @MainActor RequiredAttrable {}
 
 // MARK: - ReversedAttrable
 
@@ -3609,7 +3609,7 @@ extension ReversedAttrable {
     }
 }
 
-extension Ol: ReadOnlyAttrable {}
+extension Ol: @MainActor ReadOnlyAttrable {}
 
 // MARK: - RowSpanAttrable
 
@@ -3645,8 +3645,8 @@ extension RowSpanAttrable {
     }
 }
 
-extension Td: RowSpanAttrable {}
-extension Th: RowSpanAttrable {}
+extension Td: @MainActor RowSpanAttrable {}
+extension Th: @MainActor RowSpanAttrable {}
 
 // MARK: - RowsAttrable
 
@@ -3682,7 +3682,7 @@ extension RowsAttrable {
     }
 }
 
-extension TextArea: RowsAttrable {}
+extension TextArea: @MainActor RowsAttrable {}
 
 // MARK: - SandboxAttrable
 
@@ -3718,7 +3718,7 @@ extension SandboxAttrable {
     }
 }
 
-extension IFrame: SandboxAttrable {}
+extension IFrame: @MainActor SandboxAttrable {}
 
 // MARK: - ScopeAttrable
 
@@ -3754,7 +3754,7 @@ extension ScopeAttrable {
     }
 }
 
-extension Th: ScopeAttrable {}
+extension Th: @MainActor ScopeAttrable {}
 
 // MARK: - SelectedAttrable
 
@@ -3790,7 +3790,7 @@ extension SelectedAttrable {
     }
 }
 
-extension Option: SelectedAttrable {}
+extension Option: @MainActor SelectedAttrable {}
 
 // MARK: - ShapeAttrable
 
@@ -3826,8 +3826,8 @@ extension ShapeAttrable {
     }
 }
 
-extension A: ShapeAttrable {}
-extension Area: ShapeAttrable {}
+extension A: @MainActor ShapeAttrable {}
+extension Area: @MainActor ShapeAttrable {}
 
 // MARK: - SizeAttrable
 
@@ -3879,11 +3879,11 @@ extension SizeAttrable {
     }
 }
 
-extension InputText: SizeAttrable {}
-extension InputTel: SizeAttrable {}
-extension InputEmail: SizeAttrable {}
-extension InputPassword: SizeAttrable {}
-extension Select: SizeAttrable {}
+extension InputText: @MainActor SizeAttrable {}
+extension InputTel: @MainActor SizeAttrable {}
+extension InputEmail: @MainActor SizeAttrable {}
+extension InputPassword: @MainActor SizeAttrable {}
+extension Select: @MainActor SizeAttrable {}
 
 // MARK: - SizesAttrable
 
@@ -3952,7 +3952,7 @@ extension SizesAttrable {
     }
 }
 
-extension Link: SizesAttrable {}
+extension Link: @MainActor SizesAttrable {}
 
 // MARK: - SlotAttrable
 
@@ -3988,7 +3988,7 @@ extension SlotAttrable {
     }
 }
 
-extension BaseElement: SlotAttrable {}
+extension BaseElement: @MainActor SlotAttrable {}
 
 // MARK: - SpanAttrable
 
@@ -4024,8 +4024,8 @@ extension SpanAttrable {
     }
 }
 
-extension Col: SpanAttrable {}
-extension ColGroup: SpanAttrable {}
+extension Col: @MainActor SpanAttrable {}
+extension ColGroup: @MainActor SpanAttrable {}
 
 // MARK: - SpellCheckAttrable
 
@@ -4057,7 +4057,7 @@ extension SpellCheckAttrable {
     }
 }
 
-extension BaseElement: SpellCheckAttrable {}
+extension BaseElement: @MainActor SpellCheckAttrable {}
 
 // MARK: - SrcAttrable
 
@@ -4095,15 +4095,15 @@ extension SrcAttrable {
     }
 }
 
-extension Audio: SrcAttrable {}
-extension Embed: SrcAttrable {}
-extension IFrame: SrcAttrable {}
-extension Img: SrcAttrable {}
-extension InputImage: SrcAttrable {}
-extension Script: SrcAttrable {}
-extension Source: SrcAttrable {}
-extension Track: SrcAttrable {}
-extension Video: SrcAttrable {}
+extension Audio: @MainActor SrcAttrable {}
+extension Embed: @MainActor SrcAttrable {}
+extension IFrame: @MainActor SrcAttrable {}
+extension Img: @MainActor SrcAttrable {}
+extension InputImage: @MainActor SrcAttrable {}
+extension Script: @MainActor SrcAttrable {}
+extension Source: @MainActor SrcAttrable {}
+extension Track: @MainActor SrcAttrable {}
+extension Video: @MainActor SrcAttrable {}
 
 // MARK: - LoadAttrable
 
@@ -4131,7 +4131,7 @@ extension LoadAttrable {
     }
 }
 
-extension Img: LoadAttrable {}
+extension Img: @MainActor LoadAttrable {}
 
 // MARK: - SrcDocAttrable
 
@@ -4167,7 +4167,7 @@ extension SrcDocAttrable {
     }
 }
 
-extension IFrame: SrcDocAttrable {}
+extension IFrame: @MainActor SrcDocAttrable {}
 
 // MARK: - SrcLangAttrable
 
@@ -4207,7 +4207,7 @@ extension SrcLangAttrable {
     }
 }
 
-extension Track: SrcLangAttrable {}
+extension Track: @MainActor SrcLangAttrable {}
 
 // MARK: - SrcSetAttrable
 
@@ -4243,8 +4243,8 @@ extension SrcSetAttrable {
     }
 }
 
-extension Img: SrcSetAttrable {}
-extension Source: SrcSetAttrable {}
+extension Img: @MainActor SrcSetAttrable {}
+extension Source: @MainActor SrcSetAttrable {}
 
 // MARK: - StartAttrable
 
@@ -4280,7 +4280,7 @@ extension StartAttrable {
     }
 }
 
-extension Ol: StartAttrable {}
+extension Ol: @MainActor StartAttrable {}
 
 // MARK: - StepAttrable
 
@@ -4322,13 +4322,13 @@ extension StepAttrable {
     }
 }
 
-extension InputNumber: StepAttrable {}
-extension InputRange: StepAttrable {}
-extension InputDateTime: StepAttrable {}
-extension InputDate: StepAttrable {}
-extension InputTime: StepAttrable {}
-extension InputWeek: StepAttrable {}
-extension InputMonth: StepAttrable {}
+extension InputNumber: @MainActor StepAttrable {}
+extension InputRange: @MainActor StepAttrable {}
+extension InputDateTime: @MainActor StepAttrable {}
+extension InputDate: @MainActor StepAttrable {}
+extension InputTime: @MainActor StepAttrable {}
+extension InputWeek: @MainActor StepAttrable {}
+extension InputMonth: @MainActor StepAttrable {}
 
 // MARK: - SummaryAttrable
 
@@ -4372,7 +4372,7 @@ extension SummaryAttrable {
     }
 }
 
-extension Table: SummaryAttrable {}
+extension Table: @MainActor SummaryAttrable {}
 
 // MARK: - TabIndexAttrable
 
@@ -4404,7 +4404,7 @@ extension TabIndexAttrable {
     }
 }
 
-extension BaseElement: TabIndexAttrable {}
+extension BaseElement: @MainActor TabIndexAttrable {}
 
 // MARK: - TargetAttrable
 
@@ -4442,10 +4442,10 @@ extension TargetAttrable {
     }
 }
 
-extension A: TargetAttrable {}
-extension Area: TargetAttrable {}
-extension Base: TargetAttrable {}
-extension Form: TargetAttrable {}
+extension A: @MainActor TargetAttrable {}
+extension Area: @MainActor TargetAttrable {}
+extension Base: @MainActor TargetAttrable {}
+extension Form: @MainActor TargetAttrable {}
 
 // MARK: - TitleAttrable
 
@@ -4477,7 +4477,7 @@ extension TitleAttrable {
     }
 }
 
-extension BaseElement: TitleAttrable {}
+extension BaseElement: @MainActor TitleAttrable {}
 
 // MARK: - TranslateAttrable
 
@@ -4511,7 +4511,7 @@ extension TranslateAttrable {
     }
 }
 
-extension BaseElement: TranslateAttrable {}
+extension BaseElement: @MainActor TranslateAttrable {}
 
 // MARK: - TypeAttrable
 
@@ -4563,15 +4563,15 @@ extension TypeAttrable {
     }
 }
 
-extension Button: TypeAttrable {}
-extension InputText: TypeAttrable {}
-extension Embed: TypeAttrable {}
-extension Object: TypeAttrable {}
-extension Script: TypeAttrable {}
-extension Source: TypeAttrable {}
-extension Style: TypeAttrable {}
-extension Menu: TypeAttrable {}
-extension Link: TypeAttrable {}
+extension Button: @MainActor TypeAttrable {}
+extension InputText: @MainActor TypeAttrable {}
+extension Embed: @MainActor TypeAttrable {}
+extension Object: @MainActor TypeAttrable {}
+extension Script: @MainActor TypeAttrable {}
+extension Source: @MainActor TypeAttrable {}
+extension Style: @MainActor TypeAttrable {}
+extension Menu: @MainActor TypeAttrable {}
+extension Link: @MainActor TypeAttrable {}
 
 // MARK: - UseMapAttrable
 
@@ -4617,9 +4617,9 @@ extension UseMapAttrable {
     }
 }
 
-extension Img: UseMapAttrable {}
-extension InputImage: UseMapAttrable {}
-extension Object: UseMapAttrable {}
+extension Img: @MainActor UseMapAttrable {}
+extension InputImage: @MainActor UseMapAttrable {}
+extension Object: @MainActor UseMapAttrable {}
 
 // MARK: - ValueAttrable
 
@@ -4711,31 +4711,31 @@ extension ValueAttrable {
     }
 }
 
-extension Button: ValueAttrable {}
-extension Data: ValueAttrable {}
-extension InputText: ValueAttrable {}
-extension InputTel: ValueAttrable {}
-extension InputEmail: ValueAttrable {}
-extension InputPassword: ValueAttrable {}
-extension InputSearch: ValueAttrable {}
-extension InputURL: ValueAttrable {}
-extension InputNumber: ValueAttrable {}
-extension InputRange: ValueAttrable {}
-extension InputDateTime: ValueAttrable {}
-extension InputDate: ValueAttrable {}
-extension InputTime: ValueAttrable {}
-extension InputWeek: ValueAttrable {}
-extension InputMonth: ValueAttrable {}
-extension InputColor: ValueAttrable {}
-extension InputList: ValueAttrable {}
-extension InputRadio: ValueAttrable {}
-extension InputCheckbox: ValueAttrable {}
-extension InputHidden: ValueAttrable {}
-extension Li: ValueAttrable {}
-extension Meter: ValueAttrable {}
-extension Option: ValueAttrable {}
-extension Progress: ValueAttrable {}
-extension Param: ValueAttrable {}
+extension Button: @MainActor ValueAttrable {}
+extension Data: @MainActor ValueAttrable {}
+extension InputText: @MainActor ValueAttrable {}
+extension InputTel: @MainActor ValueAttrable {}
+extension InputEmail: @MainActor ValueAttrable {}
+extension InputPassword: @MainActor ValueAttrable {}
+extension InputSearch: @MainActor ValueAttrable {}
+extension InputURL: @MainActor ValueAttrable {}
+extension InputNumber: @MainActor ValueAttrable {}
+extension InputRange: @MainActor ValueAttrable {}
+extension InputDateTime: @MainActor ValueAttrable {}
+extension InputDate: @MainActor ValueAttrable {}
+extension InputTime: @MainActor ValueAttrable {}
+extension InputWeek: @MainActor ValueAttrable {}
+extension InputMonth: @MainActor ValueAttrable {}
+extension InputColor: @MainActor ValueAttrable {}
+extension InputList: @MainActor ValueAttrable {}
+extension InputRadio: @MainActor ValueAttrable {}
+extension InputCheckbox: @MainActor ValueAttrable {}
+extension InputHidden: @MainActor ValueAttrable {}
+extension Li: @MainActor ValueAttrable {}
+extension Meter: @MainActor ValueAttrable {}
+extension Option: @MainActor ValueAttrable {}
+extension Progress: @MainActor ValueAttrable {}
+extension Param: @MainActor ValueAttrable {}
 
 // MARK: - WrapAttrable
 
@@ -4771,7 +4771,7 @@ extension WrapAttrable {
     }
 }
 
-extension TextArea: WrapAttrable {}
+extension TextArea: @MainActor WrapAttrable {}
 
 // MARK: - AllowAttrable
 
@@ -4819,7 +4819,7 @@ extension DataAttrable {
     }
 }
 
-extension BaseActiveElement: DataAttrable {}
+extension BaseActiveElement: @MainActor DataAttrable {}
 
 // MARK: - DirNameAttrable
 

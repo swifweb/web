@@ -5,7 +5,7 @@
 //  Created by Mihael Isaev on 31.12.2022.
 //
 
-public class ForEach<Item>: BaseElement, ScrollHandleable, AlignAttrable where Item: Hashable {
+public class ForEach<Item>: BaseElement, @MainActor ScrollHandleable, @MainActor AlignAttrable where Item: Hashable {
     nonisolated public override class var name: String { Div.name }
     
     public typealias Handler = @MainActor (Int, Item) -> DOMContent

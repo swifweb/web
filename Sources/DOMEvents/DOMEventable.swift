@@ -5,13 +5,14 @@
 //  Created by Mihael Isaev on 24.02.2021.
 //
 
-public protocol DOMEventable: Storageable {
+@MainActor public protocol DOMEventable: Storageable {
     #if arch(wasm32)
     var domElement: JSValue { get set }
     #endif
 }
 
 extension DOMEventable {
+    @MainActor
     func setDOMHandlerIfNeeded(_ key: String, _ container: AnyContainer) -> Self {
         #if arch(wasm32)
         guard !container.isAddedToDOM else { return self }

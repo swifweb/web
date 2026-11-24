@@ -7,6 +7,6 @@
 
 import JavaScriptKit
 
-@MainActor public protocol JSValuable {
+public protocol JSValuable {
     var jsValue: JSValue { get }
 }

@@ -8,7 +8,7 @@
 import FoundationEssentials
 import JavaScriptKit
 
-open class BaseActiveStringElement: BaseActiveElement, _StringInitializable {
+open class BaseActiveStringElement: BaseActiveElement, @MainActor _StringInitializable {
     var value: String {
         get { innerText }
         set { innerText = newValue }

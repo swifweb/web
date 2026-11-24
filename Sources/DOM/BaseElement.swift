@@ -8,7 +8,7 @@
 import WebFoundation
 import Events
 
-@MainActor open class BaseElement: DOMElement, DOMContent, DOMEventsBaseScope, EventTarget {
+@MainActor open class BaseElement: @MainActor DOMElement, DOMContent, @MainActor DOMEventsBaseScope, @MainActor EventTarget {
     // MARK: Storageable
     
     public lazy var storage: Storage = .init()

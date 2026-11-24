@@ -8,4 +8,4 @@
 import FoundationEssentials
 import JavaScriptKit
 
-open class BaseActiveElement: BaseContentElement, DOMEventsActiveScope {}
+open class BaseActiveElement: BaseContentElement, @MainActor DOMEventsActiveScope {}

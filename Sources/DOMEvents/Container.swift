@@ -8,7 +8,7 @@
 import FoundationEssentials
 
 @MainActor
-class Container<Event: AnyEvent>: GenericContainer {
+class Container<Event: AnyEvent>: @MainActor GenericContainer {
     typealias E = Event
     
     var isAddedToDOM: Bool = false
@@ -54,6 +54,7 @@ extension GenericContainer {
 }
 
 extension Storageable {
+    @MainActor
     func createOrUpdate<GC>(_ type: GC.Type, _ handler: @escaping (GC.Value.E) -> Void) -> GC.Value
     where GC: StorageKey, GC.Value: GenericContainer {
         var container: GC.Value
