@@ -28,6 +28,7 @@ Durable, non-obvious current-state facts useful beyond immediate source and Git 
 - The manifest contains both newer family targets such as `WorkersAPI` and compatibility/specialized targets such as `Worker`, `SharedWorker`, and `ServiceWorker`; placement changes require an explicit migration rather than assumptions from naming alone.
 - Current strict-concurrency integration has no project-owned `@unchecked Sendable`, `nonisolated(unsafe)`, or `@preconcurrency` occurrences in production `Sources/**`. Window-realm `History`, `Location`, and `Navigator` are explicitly `@MainActor`, while worker-specific location/navigation wrappers remain separate.
 - `JavaScriptError` is a transferable textual snapshot: it stores `description`, optional `message`, and optional `stack`, and intentionally retains no raw `JSValue`. JavaScriptKit remains exact `0.26.2`; dependency modernization is deferred rather than used to mask this boundary.
+- Shared `JSValuable`, `Storageable`, `AnyStorageValue` and `EventTarget` contracts are realm-neutral; Window/DOM concrete owners use Swift 6.4 isolated conformances. Worker-capable `Worker`, `SharedWorker`, `XMLHttpRequest`, `ServiceWorkerRegistration` and `ServiceWorker` are not globally MainActor. This is ownership, not a guarantee of Sendable transfer or listener-lifetime correctness.
 
 ## Maintenance Reality
 
