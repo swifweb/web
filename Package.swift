@@ -52,7 +52,7 @@ extension Target.Dependency {
 var deps: [Dep] = []
 
 deps.append(
-	.github("swiftwasm/JavaScriptKit", exact: "0.26.2"),
+	.github("swiftwasm/JavaScriptKit", exact: "0.64.0"),
 		.product("JavaScriptKit", "JavaScriptKit"),
 		.product("JavaScriptBigIntSupport", "JavaScriptKit")
 )
@@ -61,7 +61,7 @@ deps.append(
 
 let package = Package(
     name: "web",
-    platforms: [.macOS(.v10_15)],
+    platforms: [.macOS(.v13)],
     products: [
         .library(name: "WebFoundation", type: .static, targets: ["WebFoundation"]),
         .library(name: "Events", type: .static, targets: ["Events"]),

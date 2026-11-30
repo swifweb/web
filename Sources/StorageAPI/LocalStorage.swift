@@ -96,10 +96,7 @@ import WebFoundation
     /// Returns `String` value for `key` or `nil`
     public func string(forKey key: String) -> String? {
         guard let value: JSValue = value(forKey: key) else { return nil }
-        switch value {
-        case .string: return value.string
-        default: return nil
-        }
+        return value.string
     }
     
     /// Returns `Int` value for `key` or `nil`
@@ -110,12 +107,8 @@ import WebFoundation
     /// Returns `Int` value for `key` or `nil`
     public func integer(forKey key: String) -> Int? {
         guard let value: JSValue = value(forKey: key) else { return nil }
-        switch value {
-        case .number:
-            guard let number = value.number else { return nil }
-            return Int(number)
-        default: return nil
-        }
+        guard let number = value.number else { return nil }
+        return Int(number)
     }
     
     /// Returns `Double` value for `key` or `nil`
@@ -126,10 +119,7 @@ import WebFoundation
     /// Returns `Double` value for `key` or `nil`
     public func double(forKey key: String) -> Double? {
         guard let value: JSValue = value(forKey: key) else { return nil }
-        switch value {
-        case .number: return value.number
-        default: return nil
-        }
+        return value.number
     }
     
     /// Removes item by `key` from the storage

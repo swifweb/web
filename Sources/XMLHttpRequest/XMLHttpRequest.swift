@@ -6,7 +6,11 @@
 //
 
 import WebFoundation
+#if canImport(FoundationEssentials)
 import FoundationEssentials
+#else
+import Foundation
+#endif
 import Events
 
 public final class XMLHttpRequest: XMLHttpRequestEventTarget {

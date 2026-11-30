@@ -5,7 +5,11 @@
 //  Created by Mihael Isaev on 12.03.2021.
 //
 
+#if canImport(FoundationEssentials)
 import FoundationEssentials
+#else
+import Foundation
+#endif
 import WebFoundation
 
 extension Language: RenderBuilderContent {

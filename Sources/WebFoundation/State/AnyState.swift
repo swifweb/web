@@ -1,4 +1,8 @@
+#if canImport(FoundationEssentials)
 import FoundationEssentials
+#else
+import Foundation
+#endif
 
 extension State {
     public func map<Result>(_ expression: @escaping () -> Result) -> State<Result> {

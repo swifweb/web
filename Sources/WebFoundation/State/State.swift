@@ -1,4 +1,8 @@
+#if canImport(FoundationEssentials)
 import FoundationEssentials
+#else
+import Foundation
+#endif
 
 @propertyWrapper
 open class State<Value>: Stateable, StatesHolder {

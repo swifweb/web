@@ -5,7 +5,11 @@
 //  Created by Mihael Isaev on 13.10.2024.
 //
 
+#if canImport(FoundationEssentials)
 import FoundationEssentials
+#else
+import Foundation
+#endif
 import WebFoundation
 
 /// Static information for `index.html` file.

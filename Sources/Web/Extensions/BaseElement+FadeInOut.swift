@@ -6,7 +6,11 @@
 //
 
 import DOM
+#if canImport(FoundationEssentials)
 import FoundationEssentials
+#else
+import Foundation
+#endif
 
 extension BaseElement {
     public enum FadeInBegin {

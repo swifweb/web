@@ -5,7 +5,11 @@
 //  Created by Mihael Isaev on 23.11.2020.
 //
 
+#if canImport(FoundationEssentials)
 import FoundationEssentials
+#else
+import Foundation
+#endif
 
 public protocol RoutesFactoryContent {
     @MainActor var routesFactoryContent: RoutesFactory.Item { get }

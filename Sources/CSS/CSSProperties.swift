@@ -5,7 +5,11 @@
 //  Created by Mihael Isaev on 10.07.2020.
 //
 
+#if canImport(FoundationEssentials)
 import FoundationEssentials
+#else
+import Foundation
+#endif
 import WebFoundation
 import DOM
 

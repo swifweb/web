@@ -5,7 +5,11 @@
 //  Created by Mihael Isaev on 15.11.2020.
 //
 
+#if canImport(FoundationEssentials)
 import FoundationEssentials
+#else
+import Foundation
+#endif
 
 @MainActor public final class WindowLifecycle {
     private init () {}
