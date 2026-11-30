@@ -14,6 +14,7 @@ public struct Storage {
         var onShutdown: (() -> Void)?
         func shutdown() {
             onShutdown?()
+            (value as? AnyStorageValue)?.shutdown()
         }
     }
     
@@ -51,7 +52,8 @@ public struct Storage {
     }
     
     public func shutdown() {
-        self.storage.values.forEach {
+        let snapshot = Array(storage.values)
+        snapshot.forEach {
             $0.shutdown()
         }
     }

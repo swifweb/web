@@ -17,21 +17,53 @@ import ChannelMessagingAPI
 /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker)
 public class SharedWorker: AbstractWorker, EventTarget {
     public lazy var storage: Storage = .init()
+    private let ownerTeardownBarrier = EventOwnerTeardownBarrier(participants: [.listeners, .workerError])
+    private var eventListenerOwnerStorage: EventListenerOwner?
+    private var workerErrorOwnerStorage: WorkerErrorOwner?
+    public var eventListenerOwner: EventListenerOwner {
+        if let eventListenerOwnerStorage { return eventListenerOwnerStorage }
+        let owner = EventListenerOwner(barrier: ownerTeardownBarrier)
+        eventListenerOwnerStorage = owner
+        return owner
+    }
+    public var workerErrorOwner: WorkerErrorOwner {
+        if let workerErrorOwnerStorage { return workerErrorOwnerStorage }
+        let owner = WorkerErrorOwner(barrier: ownerTeardownBarrier)
+        workerErrorOwnerStorage = owner
+        return owner
+    }
     public var jsValue: JSValue
     
     // TODO: implement options
     /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker/SharedWorker)
     public init? (_ name: String) {
         let path = name.lowercased() + ".js"
-        guard let value = JSObject.global["SharedWorker"].function?.new(path).jsValue, !value.isUndefined, value.isNull else {
+        #if arch(wasm32)
+        guard let constructor = JSObject.global["SharedWorker"].function,
+              let value = try? constructor.throws.new(path) else {
             return nil
         }
-        jsValue = value
+        jsValue = value.jsValue
+        #else
+        return nil
+        #endif
     }
     
     /// Object used to communicate with and control the shared worker.
     public var port: MessagePort {
         .init(jsValue.port)
+    }
+
+    deinit {
+        let isLeader = ownerTeardownBarrier.begin(terminal: true)
+        if isLeader {
+            ownerTeardownBarrier.drainParticipant(.listeners) { eventListenerOwnerStorage?.close() }
+            ownerTeardownBarrier.drainParticipant(.workerError) { workerErrorOwnerStorage?.close() }
+            ownerTeardownBarrier.complete()
+        } else {
+            eventListenerOwnerStorage?.close()
+            workerErrorOwnerStorage?.close()
+        }
     }
     
 }

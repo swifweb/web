@@ -54,141 +54,27 @@ public protocol XMLHttpRequestEventTarget: EventTarget {
     func onLoadEnd(_ closure: @escaping (JSValue) -> Void) -> Self
 }
 
-protocol _XMLHttpRequestEventTarget: XMLHttpRequestEventTarget {
-    var jsValue: JSValue { get set }
-	var _isForUploading: Bool { get }
-    
-    var loadStartClosures: [JSClosure] { get set }
-    var progressClosures: [JSClosure] { get set }
-    var abortClosures: [JSClosure] { get set }
-    var errorClosures: [JSClosure] { get set }
-    var loadClosures: [JSClosure] { get set }
-    var timeoutClosures: [JSClosure] { get set }
-    var loadEndClosures: [JSClosure] { get set }
-}
-
 extension XMLHttpRequestEventTarget {
-    var s: _XMLHttpRequestEventTarget? { self as? _XMLHttpRequestEventTarget }
-    
-    @discardableResult
-    public func onAbort(_ closure: @escaping () -> Void) -> Self {
-        onAbort { _ in closure() }
+    private func registerXHR(_ name: String, _ handler: @escaping (JSValue) -> Void) -> Self {
+        if let request = self as? XMLHttpRequest {
+            request.registerSpecialized(name) { event in handler(event.jsEvent) }
+        } else {
+            addEventListener(EventName(stringLiteral: name), options: .init()) { event in handler(event.jsEvent) }
+        }
+        return self
     }
 
-    @discardableResult
-    public func onAbort(_ closure: @escaping (JSValue) -> Void) -> Self {
-        let jsClosure = JSClosure  { args in
-            if let event = args.first {
-                closure(event)
-            }
-            return JSValue.undefined
-        }
-        s?.abortClosures.append(jsClosure)
-		(s?._isForUploading == true ? s?.jsValue.upload : s?.jsValue)?.addEventListener.function?.callAsFunction(optionalThis: jsValue.object, "abort", jsClosure)
-        return self
-    }
-    
-    @discardableResult
-    public func onError(_ closure: @escaping () -> Void) -> Self {
-        onError { _ in closure() }
-    }
-
-    @discardableResult
-    public func onError(_ closure: @escaping (JSValue) -> Void) -> Self {
-        let jsClosure = JSClosure  { args in
-            if let event = args.first {
-                closure(event)
-            }
-            return JSValue.undefined
-        }
-        s?.errorClosures.append(jsClosure)
-		(s?._isForUploading == true ? s?.jsValue.upload : s?.jsValue)?.addEventListener.function?.callAsFunction(optionalThis: jsValue.object, "error", jsClosure)
-        return self
-    }
-    
-    @discardableResult
-    public func onLoad(_ closure: @escaping () -> Void) -> Self {
-        onLoad { _ in closure() }
-    }
-
-    @discardableResult
-    public func onLoad(_ closure: @escaping (ProgressEvent) -> Void) -> Self {
-        let jsClosure = JSClosure  { args in
-            if let event = args.first {
-				closure(.init(event))
-            }
-            return JSValue.undefined
-        }
-        s?.loadClosures.append(jsClosure)
-		(s?._isForUploading == true ? s?.jsValue.upload : s?.jsValue)?.addEventListener.function?.callAsFunction(optionalThis: jsValue.object, "load", jsClosure)
-        return self
-    }
-    
-    @discardableResult
-    public func onLoadStart(_ closure: @escaping () -> Void) -> Self {
-        onLoadStart { _ in closure() }
-    }
-    
-    @discardableResult
-    public func onLoadStart(_ closure: @escaping (ProgressEvent) -> Void) -> Self {
-        let jsClosure = JSClosure  { args in
-            if let event = args.first {
-				closure(.init(event))
-            }
-            return JSValue.undefined
-        }
-        s?.loadStartClosures.append(jsClosure)
-		(s?._isForUploading == true ? s?.jsValue.upload : s?.jsValue)?.addEventListener.function?.callAsFunction(optionalThis: jsValue.object, "loadstart", jsClosure)
-        return self
-    }
-    
-    /// An event listener to be called when the connection is closed.
-    @discardableResult
-    public func onProgress(_ closure: @escaping (ProgressEvent) -> Void) -> Self {
-        let jsClosure = JSClosure  { args in
-            if let event = args.first {
-                closure(.init(event))
-            }
-            return JSValue.undefined
-        }
-        s?.progressClosures.append(jsClosure)
-		(s?._isForUploading == true ? s?.jsValue.upload : s?.jsValue)?.addEventListener.function?.callAsFunction(optionalThis: jsValue.object, "progress", jsClosure)
-        return self
-    }
-    
-    @discardableResult
-    public func onTimeout(_ closure: @escaping () -> Void) -> Self {
-        onTimeout { _ in closure() }
-    }
-
-    @discardableResult
-    public func onTimeout(_ closure: @escaping (JSValue) -> Void) -> Self {
-        let jsClosure = JSClosure  { args in
-            if let event = args.first {
-                closure(event)
-            }
-            return JSValue.undefined
-        }
-        s?.timeoutClosures.append(jsClosure)
-		(s?._isForUploading == true ? s?.jsValue.upload : s?.jsValue)?.addEventListener.function?.callAsFunction(optionalThis: jsValue.object, "timeout", jsClosure)
-        return self
-    }
-    
-    @discardableResult
-    public func onLoadEnd(_ closure: @escaping () -> Void) -> Self {
-        onLoadEnd { _ in closure() }
-    }
-
-    @discardableResult
-    public func onLoadEnd(_ closure: @escaping (JSValue) -> Void) -> Self {
-        let jsClosure = JSClosure  { args in
-            if let event = args.first {
-                closure(event)
-            }
-            return JSValue.undefined
-        }
-        s?.loadEndClosures.append(jsClosure)
-		(s?._isForUploading == true ? s?.jsValue.upload : s?.jsValue)?.addEventListener.function?.callAsFunction(optionalThis: jsValue.object, "loadend", jsClosure)
-        return self
-    }
+    @discardableResult public func onAbort(_ closure: @escaping () -> Void) -> Self { registerXHR("abort") { _ in closure() } }
+    @discardableResult public func onAbort(_ closure: @escaping (JSValue) -> Void) -> Self { registerXHR("abort", closure) }
+    @discardableResult public func onError(_ closure: @escaping () -> Void) -> Self { registerXHR("error") { _ in closure() } }
+    @discardableResult public func onError(_ closure: @escaping (JSValue) -> Void) -> Self { registerXHR("error", closure) }
+    @discardableResult public func onLoad(_ closure: @escaping () -> Void) -> Self { registerXHR("load") { _ in closure() } }
+    @discardableResult public func onLoad(_ closure: @escaping (ProgressEvent) -> Void) -> Self { registerXHR("load") { closure(.init($0)) } }
+    @discardableResult public func onLoadStart(_ closure: @escaping () -> Void) -> Self { registerXHR("loadstart") { _ in closure() } }
+    @discardableResult public func onLoadStart(_ closure: @escaping (ProgressEvent) -> Void) -> Self { registerXHR("loadstart") { closure(.init($0)) } }
+    @discardableResult public func onProgress(_ closure: @escaping (ProgressEvent) -> Void) -> Self { registerXHR("progress") { closure(.init($0)) } }
+    @discardableResult public func onTimeout(_ closure: @escaping () -> Void) -> Self { registerXHR("timeout") { _ in closure() } }
+    @discardableResult public func onTimeout(_ closure: @escaping (JSValue) -> Void) -> Self { registerXHR("timeout", closure) }
+    @discardableResult public func onLoadEnd(_ closure: @escaping () -> Void) -> Self { registerXHR("loadend") { _ in closure() } }
+    @discardableResult public func onLoadEnd(_ closure: @escaping (JSValue) -> Void) -> Self { registerXHR("loadend", closure) }
 }

@@ -9,9 +9,34 @@ import WebFoundation
 import FoundationEssentials
 import Events
 
-public final class XMLHttpRequest: _XMLHttpRequestEventTarget {
-	public var jsValue: JSValue
-	var _isForUploading: Bool = false
+public final class XMLHttpRequest: XMLHttpRequestEventTarget {
+	private enum Role { case request, requestObservingUpload, uploadTarget }
+	private let role: Role
+	private var rawValue: JSValue
+	public var jsValue: JSValue {
+		get { rawValue }
+		set {
+			let oldRaw = rawValue
+			let oldCache = uploadCache
+			#if arch(wasm32)
+			let same = Self.sameIdentity(rawValue, newValue)
+			rawValue = newValue
+			if !same { uploadCache = nil }
+			#else
+			let oldPlaceholder = nativeUploadPlaceholder
+			rawValue = newValue
+			uploadCache = nil
+			nativeUploadPlaceholder = nil
+			#endif
+			withExtendedLifetime((oldRaw, oldCache)) {}
+			#if !arch(wasm32)
+			withExtendedLifetime(oldPlaceholder) {}
+			#endif
+		}
+	}
+	public let eventListenerOwner = EventListenerOwner()
+	private var uploadCache: (request: JSValue, target: JSValue, wrapper: XMLHttpRequest)?
+	private var nativeUploadPlaceholder: XMLHttpRequest?
 	
     public lazy var storage: Storage = .init()
     
@@ -21,41 +46,49 @@ public final class XMLHttpRequest: _XMLHttpRequestEventTarget {
 	///
 	/// Set `uploading`to `true` in order to have correct `progress` events.
 	public init (uploading: Bool = false) {
-		jsValue = JSObject.global.XMLHttpRequest.function?.new().jsValue ?? .undefined
-		_isForUploading = uploading
+		#if arch(wasm32)
+		if let constructor = JSObject.global["XMLHttpRequest"].function {
+			rawValue = .object(constructor.new())
+		} else {
+			rawValue = .undefined
+		}
+		#else
+		rawValue = .undefined
+		#endif
+		role = uploading ? .requestObservingUpload : .request
     }
 	
 	init (_ value: JSValue, uploading: Bool = false) {
-		jsValue = value
-		_isForUploading = uploading
+		rawValue = value
+		role = uploading ? .uploadTarget : .request
 	}
-    
-    deinit {
-        #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
-        readyStateChangeClosures.forEach { $0.release() }
-        loadStartClosures.forEach { $0.release() }
-        progressClosures.forEach { $0.release() }
-        abortClosures.forEach { $0.release() }
-        errorClosures.forEach { $0.release() }
-        loadClosures.forEach { $0.release() }
-        timeoutClosures.forEach { $0.release() }
-        loadEndClosures.forEach { $0.release() }
-        #endif
-    }
+
+    deinit { eventListenerOwner.close() }
     
     public var readyState: ReadyState {
-        ReadyState(rawValue: Int(jsValue.readyState.number ?? -1)) ?? .unknown
+        #if !arch(wasm32)
+        return .unknown
+        #else
+        if case .uploadTarget = role { return .unknown }
+        guard let value = Self.readNativeReadyState(jsValue) else { return .unknown }
+        guard value.isFinite, value.rounded(.towardZero) == value, value >= 0, value <= 4 else { return .unknown }
+        return ReadyState(rawValue: Int(value)) ?? .unknown
+        #endif
     }
     
     /// An EventHandler that is called whenever the readyState attribute changes.
     @discardableResult
     public func onReadyStateChange(_ closure: @escaping (ReadyState) -> Void) -> Self {
-        let jsClosure = JSClosure  { args in
-            closure(self.readyState)
-            return JSValue.undefined
-        }
-        readyStateChangeClosures.append(jsClosure)
-        jsValue.addEventListener.function?.callAsFunction(optionalThis: jsValue.object, "readystatechange", jsClosure)
+		#if arch(wasm32)
+        let isUploadTarget: Bool
+        if case .uploadTarget = role { isUploadTarget = true } else { isUploadTarget = false }
+		registerReadyStateChange { [isUploadTarget] receiver, _ in
+			if isUploadTarget { closure(.unknown); return }
+			guard let value = Self.readNativeReadyState(receiver) else { closure(.unknown); return }
+			guard value.isFinite, value.rounded(.towardZero) == value, value >= 0, value <= 4 else { closure(.unknown); return }
+			closure(ReadyState(rawValue: Int(value)) ?? .unknown)
+		}
+		#endif
         return self
     }
     
@@ -123,17 +156,137 @@ public final class XMLHttpRequest: _XMLHttpRequestEventTarget {
 	///
 	/// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/upload)
 	public var upload: XMLHttpRequest {
-		_isForUploading ? self : .init(jsValue.upload, uploading: true)
+		switch role {
+		case .requestObservingUpload, .uploadTarget: return self
+		case .request:
+			#if arch(wasm32)
+			let request = rawValue
+			let target = Self.readNativeUpload(request)
+			guard target.object != nil else { preconditionFailure("XMLHttpRequest.upload did not return an object") }
+			if let cache = uploadCache, Self.sameIdentity(cache.request, request), Self.sameIdentity(cache.target, target), Self.sameIdentity(cache.wrapper.rawValue, target) {
+				return cache.wrapper
+			}
+			let child = XMLHttpRequest(target, uploading: true)
+			let oldCache = uploadCache
+			uploadCache = (request, target, child)
+			withExtendedLifetime(oldCache) {}
+			return child
+			#else
+			if let nativeUploadPlaceholder { return nativeUploadPlaceholder }
+			let child = XMLHttpRequest(.undefined, uploading: true)
+			nativeUploadPlaceholder = child
+			return child
+			#endif
+		}
 	}
-    
-    private var readyStateChangeClosures: [JSClosure] = []
-    var loadStartClosures: [JSClosure] = []
-    var progressClosures: [JSClosure] = []
-    var abortClosures: [JSClosure] = []
-    var errorClosures: [JSClosure] = []
-    var loadClosures: [JSClosure] = []
-    var timeoutClosures: [JSClosure] = []
-    var loadEndClosures: [JSClosure] = []
+
+	private static func readNativeUpload(_ request: JSValue) -> JSValue {
+		guard let constructor = JSObject.global["XMLHttpRequest"].function,
+			  let prototype = constructor["prototype"].object,
+			  let objectConstructor = JSObject.global["Object"].function,
+			  let descriptor = objectConstructor["getOwnPropertyDescriptor"].function,
+			  let getter = descriptor.callAsFunction(prototype, "upload").object?["get"].function,
+		let receiver = request.object else {
+			preconditionFailure("XMLHttpRequest.upload getter is unavailable")
+		}
+		do { return try getter.throws.callAsFunction(this: receiver) }
+		catch { preconditionFailure(JavaScriptError.snapshot(error, stage: "XMLHttpRequest.upload read").description) }
+	}
+
+	private static func readNativeReadyState(_ request: JSValue) -> Double? {
+		guard let receiver = request.object,
+			  let constructor = JSObject.global["XMLHttpRequest"].function,
+			  let prototype = constructor["prototype"].object,
+			  let brandCheck = prototype["getAllResponseHeaders"].function else {
+			preconditionFailure("XMLHttpRequest brand check is unavailable")
+		}
+		do { _ = try brandCheck.throws.callAsFunction(this: receiver) }
+		catch { preconditionFailure(JavaScriptError.snapshot(error, stage: "XMLHttpRequest brand check").description) }
+		guard let objectConstructor = JSObject.global["Object"].function,
+			  let descriptor = objectConstructor["getOwnPropertyDescriptor"].function,
+			  let getter = descriptor.callAsFunction(prototype, "readyState").object?["get"].function else { return nil }
+		do { return try getter.throws.callAsFunction(this: receiver).number }
+		catch { preconditionFailure(JavaScriptError.snapshot(error, stage: "XMLHttpRequest.readyState read").description) }
+	}
+
+	private static func sameIdentity(_ lhs: JSValue, _ rhs: JSValue) -> Bool {
+		#if arch(wasm32)
+			guard let constructor = JSObject.global["Object"].function,
+				  let isFunction = constructor["is"].function else { preconditionFailure("Object.is is unavailable") }
+			return isFunction.callAsFunction(lhs, rhs).boolean == true
+		#else
+			return lhs == rhs
+		#endif
+	}
+
+	func registerSpecialized(_ name: String, handler: @escaping (AnyEvent) -> Void) {
+		#if arch(wasm32)
+		do {
+			try eventListenerOwner.withAdmission(owner: self) {
+				let original = rawValue
+				let receiver: JSValue
+				switch role {
+				case .request:
+					_ = Self.readNativeReadyState(original)
+					receiver = original
+				case .requestObservingUpload:
+					receiver = Self.readNativeUpload(original)
+				case .uploadTarget:
+					Self.validateUploadTarget(original)
+					receiver = original
+				}
+				_ = try eventListenerOwner.add(owner: self, receiver: receiver, name: EventName(stringLiteral: name), options: .init(), wantsUntrusted: nil, handler: handler)
+			}
+		} catch { preconditionFailure(JavaScriptError.snapshot(error, stage: "XMLHttpRequest listener registration").description) }
+		#endif
+	}
+
+	/// Captures the actual request receiver and installs the readystatechange listener
+	/// within the same admission transaction. The handler never consults mutable `self`.
+	private func registerReadyStateChange(handler: @escaping (JSValue, AnyEvent) -> Void) {
+		#if arch(wasm32)
+		do {
+			try eventListenerOwner.withAdmission(owner: self) {
+				let requestReceiver = rawValue
+				let eventReceiver: JSValue
+				switch role {
+				case .request:
+					_ = Self.readNativeReadyState(requestReceiver)
+					eventReceiver = requestReceiver
+				case .requestObservingUpload:
+					_ = Self.readNativeReadyState(requestReceiver)
+					eventReceiver = requestReceiver
+				case .uploadTarget:
+					Self.validateUploadTarget(requestReceiver)
+					eventReceiver = requestReceiver
+				}
+				let callback: (AnyEvent) -> Void = { [requestReceiver] event in
+					handler(requestReceiver, event)
+				}
+				_ = try eventListenerOwner.add(owner: self, receiver: eventReceiver, name: .readyStateChange, options: .init(), wantsUntrusted: nil, handler: callback)
+			}
+		} catch {
+			preconditionFailure(JavaScriptError.snapshot(error, stage: "XMLHttpRequest readystatechange registration").description)
+		}
+		#endif
+	}
+
+	private static func validateUploadTarget(_ value: JSValue) {
+		guard let target = value.object,
+			  let constructor = JSObject.global["XMLHttpRequestUpload"].function,
+			  let prototype = constructor["prototype"].object,
+			  let objectConstructor = JSObject.global["Object"].function,
+			  let objectPrototype = objectConstructor["prototype"].object,
+			  let isPrototypeOf = objectPrototype["isPrototypeOf"].function,
+			  isPrototypeOf.callAsFunction(this: prototype, target).boolean == true,
+			  let eventTarget = JSObject.global["EventTarget"].function,
+			  let eventPrototype = eventTarget["prototype"].object,
+			  let remove = eventPrototype["removeEventListener"].function else {
+			preconditionFailure("Invalid XMLHttpRequestUpload receiver")
+		}
+		do { try remove.throws.callAsFunction(this: target, "__swifweb_upload_brand_check__", JSValue.null, false) }
+		catch { preconditionFailure(JavaScriptError.snapshot(error, stage: "XMLHttpRequestUpload brand check").description) }
+	}
     
     /// Indicates whether or not cross-site `Access-Control` requests should be made using credentials such as cookies or authorization headers.
     public var withCredentials: Bool {

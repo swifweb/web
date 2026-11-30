@@ -11,6 +11,7 @@ import Events
 @MainActor public class Window: EventListenerCompatibleObject, @MainActor EventTarget {
     public lazy var storage: Storage = .init()
     public var jsValue: JSValue { domElement }
+    public let eventListenerOwner = EventListenerOwner()
     
     public static let shared = Window()
     

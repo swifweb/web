@@ -10,273 +10,135 @@ import WebFoundation
 /// DOM interface implemented by objects that can receive events and may have listeners for them.
 ///
 /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget)
-public protocol EventTarget: JSValuable, Storageable {}
+public protocol EventTarget: JSValuable, Storageable {
+    /// The wrapper's unique, stable listener slot. Keep a public `let` slot for the wrapper's
+    /// lifetime, never share or replace it, and call shutdown/close and destroy it in the owning
+    /// JavaScript realm. It is not Sendable and cannot be transferred to another realm.
+    var eventListenerOwner: EventListenerOwner { get }
+}
 
-/// Specifies characteristics about the event listener
+/// Specifies characteristics about the event listener.
 public struct EventListenerAddOptions: ConvertibleToJSValue {
-    /// Indicates that events of this type will be dispatched to the registered listener
-    /// before being dispatched to any EventTarget beneath it in the DOM tree.
     public let capture: Bool
-    
-    /// Indicating that the listener should be invoked at most once after being added.
-    /// If true, the listener would be automatically removed when invoked.
     public let once: Bool
-    
-    /// If true, indicates that the function specified by listener will never call preventDefault().
-    /// If a passive listener does call preventDefault(), the user agent will do nothing other
-    /// than generate a console warning. See Improving scrolling performance
-    /// with passive listeners to learn more.
-    public let passive: Bool
-    
-    /// The listener will be removed when the given AbortSignal object's `abort()` method is called.
-    /// If not specified, no `AbortSignal` is associated with the listener.
+    /// Compatibility projection: omitted passive is reported as `false`; use `passiveOverride`
+    /// to distinguish omission from an explicit `false`.
+    public var passive: Bool { passiveOverride ?? false }
+    public let passiveOverride: Bool?
     public var signal: AbortSignal?
-    
-    /// ⚠️ A Boolean available only for code running in XBL or in Firefox's chrome
-    /// which indicates if the listener will be added to the system group.
     public let mozSystemGroup: Bool?
-    
-    public init (capture: Bool, once: Bool, passive: Bool, signal: AbortSignal? = nil, mozSystemGroup: Bool? = nil) {
+
+    /// The legacy initializer continues to serialize the supplied `passive` value explicitly.
+    public init(capture: Bool, once: Bool, passive: Bool, signal: AbortSignal? = nil, mozSystemGroup: Bool? = nil) {
         self.capture = capture
         self.once = once
-        self.passive = passive
+        self.passiveOverride = passive
         self.signal = signal
         self.mozSystemGroup = mozSystemGroup
     }
-    
-	public var jsValue: JSValue {
-        var result: [String: ConvertibleToJSValue] = [:]
-        result["capture"] = capture
-        result["once"] = once
-        result["passive"] = passive
-        if let signal {
-            result["signal"] = signal.jsValue
-        }
-        if let mozSystemGroup = mozSystemGroup {
-            result["mozSystemGroup"] = mozSystemGroup
-        }
+
+    /// Creates listener options while preserving browser omission semantics for `passive`.
+    public init(capture: Bool = false, once: Bool = false, passive: Bool? = nil, signal: AbortSignal? = nil, mozSystemGroup: Bool? = nil) {
+        self.capture = capture
+        self.once = once
+        self.passiveOverride = passive
+        self.signal = signal
+        self.mozSystemGroup = mozSystemGroup
+    }
+
+    public var jsValue: JSValue {
+        var result: [String: ConvertibleToJSValue] = ["capture": capture, "once": once]
+        if let passiveOverride { result["passive"] = passiveOverride }
+        if let signal { result["signal"] = signal.jsValue }
+        if let mozSystemGroup { result["mozSystemGroup"] = mozSystemGroup }
         return result.jsValue
     }
 }
 
-/// Specifies characteristics about the event listener
+/// Specifies characteristics about the event listener to remove.
 public struct EventListenerRemoveOptions: ConvertibleToJSValue {
-    /// Indicates that events of this type will be dispatched to the registered listener
-    /// before being dispatched to any EventTarget beneath it in the DOM tree.
     public let capture: Bool
-    
-    /// ⚠️ A Boolean available only for code running in XBL or in Firefox's chrome
-    /// which indicates if the listener will be added to the system group.
     public let mozSystemGroup: Bool?
-    
-    public init (capture: Bool, mozSystemGroup: Bool? = nil) {
+
+    public init(capture: Bool, mozSystemGroup: Bool? = nil) {
         self.capture = capture
         self.mozSystemGroup = mozSystemGroup
     }
-    
-	public var jsValue: JSValue {
-        var result: [String: ConvertibleToJSValue] = [:]
-        result["capture"] = capture
-        if let mozSystemGroup = mozSystemGroup {
-            result["mozSystemGroup"] = mozSystemGroup
-        }
+
+    public var jsValue: JSValue {
+        var result: [String: ConvertibleToJSValue] = ["capture": capture]
+        if let mozSystemGroup { result["mozSystemGroup"] = mozSystemGroup }
         return result.jsValue
     }
 }
 
+final class BaseEvent: AnyEvent {
+    let jsEvent: JSValue
+    let type: EventName
+
+    required init(_ jsEvent: JSValue) {
+        self.jsEvent = jsEvent
+        self.type = .init(stringLiteral: jsEvent.isUndefined ? "" : (jsEvent.type.string ?? ""))
+    }
+}
+
 extension EventTarget {
-    /// Registers an event handler of a specific event type on the EventTarget.
-    ///
-    /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
     @discardableResult
     public func addEventListener(_ name: EventName, options: EventListenerAddOptions, _ handler: @escaping (AnyEvent) -> Void) -> Self {
-        var eventHandler: EventListenerContainer.Handler!
-        eventHandler = EventListenerContainer.Handler(closure: {
-            if options.once {
-                self.container.remove(from: name, handler: eventHandler)
-            }
-            handler($0)
-        })
-        let c = container.createOrUpdate(name, eventHandler)
-        jsValue.addEventListener.function?.callAsFunction(optionalThis: jsValue.object, name.value, c.closure, options.jsValue)
+        #if arch(wasm32)
+        do { try eventListenerOwner.add(owner: self, receiver: jsValue, name: name, options: options, wantsUntrusted: nil, handler: handler) }
+        catch { preconditionFailure(JavaScriptError.snapshot(error, stage: "EventTarget.addEventListener").description) }
+        #endif
         return self
     }
-    
-    /// Registers an event handler of a specific event type on the EventTarget.
-    ///
-    /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+
     @discardableResult
     public func addEventListener(_ name: EventName, options: EventListenerAddOptions, _ handler: @escaping () -> Void) -> Self {
-        addEventListener(name, options: options) { _ in
-            handler()
-        }
+        addEventListener(name, options: options) { _ in handler() }
     }
-    
-    /// Registers an event handler of a specific event type on the EventTarget.
-    ///
-    /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+
     @discardableResult
     public func addEventListener(_ name: EventName, useCapture: Bool? = nil, wantsUntrusted: Bool? = nil, _ handler: @escaping (AnyEvent) -> Void) -> Self {
-        let c = container.createOrUpdate(name, .init(closure: handler))
-        var args: [ConvertibleToJSValue] = [name.value, c.closure]
-        if let useCapture = useCapture {
-            args.append(useCapture)
-        } else {
-            args.append(false)
-        }
-        if let wantsUntrusted = wantsUntrusted {
-            args.append(wantsUntrusted)
-        }
-		jsValue.addEventListener.function?.callAsFunction(optionalThis: jsValue.object, arguments: args)
+        #if arch(wasm32)
+        let options = EventListenerAddOptions(capture: useCapture ?? false, once: false, passive: nil)
+        do { try eventListenerOwner.add(owner: self, receiver: jsValue, name: name, options: options, wantsUntrusted: wantsUntrusted, legacyUseCapture: useCapture ?? false, handler: handler) }
+        catch { preconditionFailure(JavaScriptError.snapshot(error, stage: "EventTarget.addEventListener").description) }
+        #endif
         return self
     }
-    
-    /// Registers an event handler of a specific event type on the EventTarget.
-    ///
-    /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+
     @discardableResult
     public func addEventListener(_ name: EventName, useCapture: Bool? = nil, wantsUntrusted: Bool? = nil, _ handler: @escaping () -> Void) -> Self {
-        addEventListener(name, useCapture: useCapture, wantsUntrusted: wantsUntrusted) { _ in
-            handler()
-        }
+        addEventListener(name, useCapture: useCapture, wantsUntrusted: wantsUntrusted) { _ in handler() }
     }
-    
-    /// Removes an event listener from the EventTarget.
-    ///
-    /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener)
+
+    /// Registers an independently removable listener and reports capability/target failures.
+    public func listen(_ name: EventName, options: EventListenerAddOptions = .init(), _ handler: @escaping (AnyEvent) -> Void) throws -> EventListenerRegistration {
+        #if arch(wasm32)
+        try eventListenerOwner.add(owner: self, receiver: jsValue, name: name, options: options, wantsUntrusted: nil, handler: handler)
+        #else
+        throw EventListenerRegistrationError.runtimeUnavailable
+        #endif
+    }
+
+    /// Registers an independently removable listener and reports capability/target failures.
+    public func listen(_ name: EventName, options: EventListenerAddOptions = .init(), _ handler: @escaping () -> Void) throws -> EventListenerRegistration {
+        try listen(name, options: options) { _ in handler() }
+    }
+
     @discardableResult
     public func removeEventListener(_ name: EventName, options: EventListenerRemoveOptions) -> Self {
-        guard let c = container.get(name) else { return self }
-        jsValue.removeEventListener.function?.callAsFunction(optionalThis: jsValue.object, name.value, c.closure, options)
+        #if arch(wasm32)
+        eventListenerOwner.removeMatching(owner: self, name: name, capture: options.capture, group: options.mozSystemGroup ?? false)
+        #endif
         return self
     }
-    
-    /// Removes an event listener from the EventTarget.
-    ///
-    /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener)
+
     @discardableResult
     public func removeEventListener(_ name: EventName, useCapture: Bool? = nil) -> Self {
-        guard let c = container.get(name) else { return self }
-        var args: [ConvertibleToJSValue] = [name.value, c.closure]
-        if let useCapture = useCapture {
-            args.append(useCapture)
-        }
-		jsValue.removeEventListener.function?.callAsFunction(optionalThis: jsValue.object, arguments: args)
-        return self
-    }
-    
-//    /// Dispatches an event to this EventTarget.
-//    ///
-//    /// - Parameter event: `Event` object to be dispatched.
-//    /// - Returns: The return value is false if event is cancelable and at least one
-//    /// of the event handlers which received event called Event.preventDefault().
-//    /// Otherwise it returns true.
-//    ///
-//    /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/dispatchEvent)
-//    public func dispatchEvent(_ event: Event) -> Bool {
-//        // TODO: implement WebJSEcndoer and conform Event to WebJSEncodable
-//    }
-}
-
-extension EventTarget {
-    var container: EventTargetContainer {
-        guard let container = storage[EventTargetContainer.self] else {
-            let container = EventTargetContainer()
-            storage[EventTargetContainer.self] = container
-            return container
-        }
-        return container
-    }
-}
-
-class EventTargetContainer: AnyStorageValue, StorageKey {
-    typealias Value = EventTargetContainer
-    
-    private lazy var eventListeners: [EventName: EventListenerContainer] = [:]
-    
-    func get(_ name: EventName) -> EventListenerContainer? {
-        eventListeners[name]
-    }
-    
-    func createOrUpdate(_ name: EventName, _ handler: EventListenerContainer.Handler) -> EventListenerContainer {
-        var container: EventListenerContainer
-        if let cached = eventListeners[name] {
-            container = cached
-            container.handlers.append(handler)
-        } else {
-            container = EventListenerContainer(handler)
-            eventListeners[name] = container
-        }
-        return container
-    }
-    
-    func remove(from name: EventName, handler: EventListenerContainer.Handler) {
-        eventListeners[name]?.handlers.removeAll(where: { $0 == handler })
-    }
-    
-    func shutdown() {
-        eventListeners.forEach {
-            $0.value.shutdown()
-        }
-    }
-}
-
-class EventListenerContainer: AnyStorageValue {
-    final class BaseEvent: AnyEvent {
-        let jsEvent: JSValue
-        let type: EventName
-        
-        init(_ jsEvent: JSValue) {
-            self.jsEvent = jsEvent
-            if !jsEvent.isUndefined {
-                self.type = .init(stringLiteral: jsEvent.type.string ?? "")
-            } else {
-                self.type = .init(stringLiteral: "")
-            }
-        }
-        
-        convenience init (_ jsEvent: JSValue?) {
-            self.init(jsEvent ?? .undefined)
-        }
-    }
-    
-    var handlers: [Handler]
-    private var isShutdown = false
-    
-    final class Handler: Equatable {
-        let closure: (BaseEvent) -> Void
-
-        init(closure: @escaping (BaseEvent) -> Void) {
-            self.closure = closure
-        }
-
-        static func == (lhs: Handler, rhs: Handler) -> Bool {
-            lhs === rhs
-        }
-    }
-    
-    lazy var closure: JSClosure = JSClosure { args -> JSValue in
-        self.handlers.forEach { handler in
-            handler.closure(.init(args.first))
-            self.handlers.removeAll(where: { $0 == handler })
-        }
-        return .undefined
-    }
-    
-    required init (_ handler: Handler) {
-        handlers = [handler]
-    }
-    
-    deinit {
-        shutdown()
-    }
-
-    func shutdown() {
-        guard !isShutdown else { return }
-        isShutdown = true
-        #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
-        closure.release()
+        #if arch(wasm32)
+        eventListenerOwner.removeMatching(owner: self, name: name, capture: useCapture ?? false, group: false)
         #endif
-        handlers.removeAll()
+        return self
     }
 }

@@ -265,25 +265,16 @@ public final class ServiceWorkerContainer {
 /// The browser maintains a persistent list of active `ServiceWorkerRegistration` objects.
 public class ServiceWorkerRegistration: EventTarget {
     public lazy var storage: Storage = .init()
+    public let eventListenerOwner = EventListenerOwner()
     
     /// Reference to JS-object
     public let jsValue: JSValue
-    
-    private var updateHandlers: [() -> Void] = []
-    private lazy var onupdatefoundClosure = JSClosure { _ -> JSValue in
-        self.updateHandlers.forEach { $0() }
-        return .undefined
-    }
     
     init (_ jsValue: JSValue) {
         self.jsValue = jsValue
     }
     
-    deinit {
-        #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
-        onupdatefoundClosure.release()
-        #endif
-    }
+    deinit { eventListenerOwner.close() }
     
     /// A unique identifier for a service worker registration.
     ///
@@ -351,7 +342,7 @@ public class ServiceWorkerRegistration: EventTarget {
     /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration/onupdatefound)
     @discardableResult
     public func onUpdateFound(_ handler: @escaping () -> Void) -> Self {
-        updateHandlers.append(handler)
+        addEventListener(.init(stringLiteral: "updatefound")) { _ in handler() }
         return self
     }
     
@@ -475,34 +466,15 @@ public final class ServiceWorker: Worker {
     ///
     /// Manually you're not able to initialize it.
     public override init (_ value: JSValue) {
+        #if arch(wasm32)
         scriptURL = value.scriptURL.string ?? ""
+        #else
+        scriptURL = ""
+        #endif
         super.init(value)
-    }
-    
-    private var onstatechangeHandlers: [(State) -> Void] = []
-    
-    private lazy var onstatechangeClosure: JSClosure = JSClosure { args -> JSValue in
-        guard let stateString = args.first?.target.state.string else { return .undefined }
-        guard let state = State(rawValue: stateString) else { return .undefined }
-        self.onstatechangeHandlers.forEach { $0(state) }
-        return .undefined
-    }
-    
-    private func subscribeToEvents() {
-        jsValue.onstatechange = onstatechangeClosure.jsValue
     }
     
     /// This method do nothing with service worker, don't call it.
     public override func terminate() {}
     
-    private func shutdown() {
-        #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
-        onstatechangeClosure.release()
-        #endif
-        onstatechangeHandlers.removeAll()
-    }
-    
-    deinit {
-        shutdown()
-    }
 }

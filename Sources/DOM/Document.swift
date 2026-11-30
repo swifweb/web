@@ -6,12 +6,31 @@
 //
 
 import WebFoundation
+import Events
+import DOMEvents
 
 /// Represents any web page loaded in the browser
 /// and serves as an entry point into the web page's content.
 @MainActor public class Document: @MainActor DOMElement, @MainActor EventTarget {
-    public lazy var storage: Storage = .init()
+    private var storageStorage: Storage?
+    public var storage: Storage {
+        get {
+            if let storageStorage { return storageStorage }
+            let value = Storage()
+            storageStorage = value
+            return value
+        }
+        set { storageStorage = newValue }
+    }
     public var jsValue: JSValue { domElement }
+    private let ownerTeardownBarrier = EventOwnerTeardownBarrier(participants: [.listeners, .storage])
+    private var eventListenerOwnerStorage: EventListenerOwner?
+    public var eventListenerOwner: EventListenerOwner {
+        if let eventListenerOwnerStorage { return eventListenerOwnerStorage }
+        let owner = EventListenerOwner(barrier: ownerTeardownBarrier)
+        eventListenerOwnerStorage = owner
+        return owner
+    }
     
     public private(set) lazy var properties: DOMElementProperties = .init()
     
@@ -22,7 +41,30 @@ import WebFoundation
     public var domElement: JSValue
     
     var scripts: [(Script, JSValue)] = []
-    
+
+    public func shutdown() {
+        guard ownerTeardownBarrier.begin() else { return }
+        ownerTeardownBarrier.drainParticipant(.listeners) { eventListenerOwnerStorage?.shutdown() }
+        ownerTeardownBarrier.drainParticipant(.storage) { forwardShutdownStorage() }
+        ownerTeardownBarrier.complete()
+    }
+
+    private func forwardShutdownStorage() {
+        var snapshot = storageStorage
+        snapshot?.shutdown()
+        snapshot = nil
+    }
+
+    isolated deinit {
+        if ownerTeardownBarrier.begin(terminal: true) {
+            ownerTeardownBarrier.drainParticipant(.listeners) { eventListenerOwnerStorage?.close() }
+            ownerTeardownBarrier.drainParticipant(.storage) { forwardShutdownStorage() }
+            ownerTeardownBarrier.complete()
+        } else {
+            eventListenerOwnerStorage?.close()
+        }
+    }
+
     @State public var title = ""
     @State public var metaDescription = ""
     @State public internal(set) var isVisible = false

@@ -7,19 +7,69 @@
 
 import WebFoundation
 import Events
+import DOMEvents
 
 @MainActor open class BaseElement: @MainActor DOMElement, DOMContent, @MainActor DOMEventsBaseScope, @MainActor EventTarget {
     // MARK: Storageable
     
-    public lazy var storage: Storage = .init()
+    private var storageStorage: Storage?
+    public var storage: Storage {
+        get {
+            if let storageStorage { return storageStorage }
+            let value = Storage()
+            storageStorage = value
+            return value
+        }
+        set { storageStorage = newValue }
+    }
     public var jsValue: JSValue { domElement }
+    private let ownerTeardownBarrier = EventOwnerTeardownBarrier(participants: [.listeners, .domProperties, .storage])
+    private var eventListenerOwnerStorage: EventListenerOwner?
+    private var domEventOwnerStorage: DOMEventOwner?
+    public var eventListenerOwner: EventListenerOwner {
+        if let eventListenerOwnerStorage { return eventListenerOwnerStorage }
+        let owner = EventListenerOwner(barrier: ownerTeardownBarrier)
+        eventListenerOwnerStorage = owner
+        return owner
+    }
+    public var domEventOwner: DOMEventOwner {
+        if let domEventOwnerStorage { return domEventOwnerStorage }
+        let owner = DOMEventOwner(barrier: ownerTeardownBarrier)
+        domEventOwnerStorage = owner
+        return owner
+    }
+    private struct ShutdownNotification {
+        let token: UInt64
+        let handlers: [(BaseElement) -> Void]
+        var nextHandler = 0
+    }
+    private var pendingShutdownSnapshots: [ShutdownNotification] = []
+    private var shutdownNotificationToken: UInt64 = 0
+    private var deliveredShutdownNotificationToken: UInt64 = 0
+    private var notificationDeliveryEpoch: UInt64?
     
     public private(set) lazy var properties: DOMElementProperties = .init()
     
     isolated deinit {
-        storage.shutdown()
+        let isLeader = ownerTeardownBarrier.begin(terminal: true)
+        if isLeader {
+            ownerTeardownBarrier.drainParticipant(.domProperties) { domEventOwnerStorage?.close() }
+            ownerTeardownBarrier.drainParticipant(.listeners) { eventListenerOwnerStorage?.close() }
+            ownerTeardownBarrier.drainParticipant(.storage) { forwardShutdownStorage() }
+            ownerTeardownBarrier.complete()
+        } else {
+            domEventOwnerStorage?.close()
+            eventListenerOwnerStorage?.close()
+        }
     }
-    
+
+    private func forwardShutdownStorage() {
+        // The local snapshot dies before the participant frame returns.
+        var snapshot = storageStorage
+        snapshot?.shutdown()
+        snapshot = nil
+    }
+
     // MARK: DOMContent
     
     public var domContentItem: DOMItem { .elements([self]) }
@@ -88,13 +138,71 @@ import Events
     }
     
     open func shutdown() {
-        storage.shutdown()
-        shutdownHandlers.forEach { [weak self] in
-            guard let self = self else { return }
-            $0(self)
+        precondition(shutdownNotificationToken < UInt64.max, "Shutdown notification identity exhausted")
+        let isLeader = ownerTeardownBarrier.begin()
+        shutdownNotificationToken += 1
+        pendingShutdownSnapshots.append(ShutdownNotification(token: shutdownNotificationToken, handlers: shutdownHandlers))
+        if isLeader {
+            ownerTeardownBarrier.drainParticipant(.domProperties) { domEventOwnerStorage?.shutdown() }
+            ownerTeardownBarrier.drainParticipant(.listeners) { eventListenerOwnerStorage?.shutdown() }
+            ownerTeardownBarrier.drainParticipant(.storage) { forwardShutdownStorage() }
+            ownerTeardownBarrier.complete()
+        }
+        // Nested calls inside the synchronous leader must not schedule a Task.
+        // The leader will deliver all queued snapshots or schedule once if a
+        // real pending operation outlives the leader frame.
+        if !ownerTeardownBarrier.isNestedDrain { scheduleShutdownNotificationDelivery() }
+    }
+
+    private func scheduleShutdownNotificationDelivery() {
+        guard !pendingShutdownSnapshots.isEmpty else { return }
+        guard !ownerTeardownBarrier.isDraining else {
+            let epoch = ownerTeardownBarrier.epoch
+            guard notificationDeliveryEpoch != epoch else { return }
+            notificationDeliveryEpoch = epoch
+            ownerTeardownBarrier.whenDrained { [self, epoch] in
+                Task { @MainActor [self, epoch] in
+                    guard notificationDeliveryEpoch == epoch else { return }
+                    notificationDeliveryEpoch = nil
+                    scheduleShutdownNotificationDelivery()
+                }
+            }
+            return
+        }
+        notificationDeliveryEpoch = nil
+        deliverShutdownNotifications()
+    }
+
+    // Advance the queue before invoking user code. Reentrant synchronous
+    // shutdown may pump remaining older handlers and its own snapshot in FIFO
+    // invocation order, without replaying a currently executing handler.
+    private func takeNextShutdownHandler() -> ((BaseElement) -> Void)? {
+        while !pendingShutdownSnapshots.isEmpty, !ownerTeardownBarrier.isDraining {
+            let index = pendingShutdownSnapshots[0].nextHandler
+            if index == pendingShutdownSnapshots[0].handlers.count {
+                let completed = pendingShutdownSnapshots.removeFirst()
+                precondition(completed.token > deliveredShutdownNotificationToken)
+                deliveredShutdownNotificationToken = completed.token
+                continue
+            }
+            let handler = pendingShutdownSnapshots[0].handlers[index]
+            pendingShutdownSnapshots[0].nextHandler += 1
+            return handler
+        }
+        return nil
+    }
+
+    private func deliverShutdownNotifications() {
+        while let handler = takeNextShutdownHandler() {
+            handler(self)
+        }
+        // A handler can start a later epoch whose native work is still pending.
+        // Leave all unadmitted handlers queued for the existing epoch thunk.
+        if !pendingShutdownSnapshots.isEmpty, ownerTeardownBarrier.isDraining {
+            scheduleShutdownNotificationDelivery()
         }
     }
-    
+
 //    var rootElement: JSValue?
 //
 //    func removeFromSuperview() {

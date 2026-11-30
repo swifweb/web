@@ -10,45 +10,19 @@ import WebFoundation
 /// [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/AbstractWorker)
 public protocol AbstractWorker: Storageable {
     var jsValue: JSValue { get set }
-    
-    /// It is invoked whenever an `ErrorEvent` of type error bubbles through the worker.
+    var workerErrorOwner: WorkerErrorOwner { get }
+
+    /// Invoked when an `ErrorEvent` bubbles through this worker.
     @discardableResult
     func onError(_ handler: @escaping () -> Void) -> Self
 }
 
 extension AbstractWorker {
-    /// It is invoked whenever an `ErrorEvent` of type error bubbles through the worker.
     @discardableResult
     public func onError(_ handler: @escaping () -> Void) -> Self {
-        storage[AbstractWorkerErrorHandler.self]?.shutdown()
-        let container = AbstractWorkerErrorHandler(handler)
-        storage[AbstractWorkerErrorHandler.self] = container
-        jsValue.onerror = container.closure.jsValue
-        return self
-    }
-}
-
-class AbstractWorkerErrorHandler: AnyStorageValue, StorageKey {
-    typealias Value = AbstractWorkerErrorHandler
-    
-    var handler: (() -> Void)?
-    
-    lazy var closure: JSClosure = JSClosure { _ -> JSValue in
-        self.handler?()
-        return .undefined
-    }
-    
-    init (_ handler: @escaping () -> Void) {
-        self.handler = handler
-    }
-    
-    deinit {
-        #if JAVASCRIPTKIT_WITHOUT_WEAKREFS
-        closure.release()
+        #if arch(wasm32)
+        workerErrorOwner.set(owner: self, jsValue, handler: handler)
         #endif
-    }
-    
-    func shutdown() {
-        handler = nil
+        return self
     }
 }
