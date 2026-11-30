@@ -5,13 +5,13 @@ Durable, non-obvious current-state facts useful beyond immediate source and Git 
 ## Current Package Facts
 
 - The Swift package is named `web` and currently uses Swift tools version 6.4.
-- JavaScriptKit `0.26.2` is the sole declared external package dependency; `WebFoundation` is the target that directly declares its products. `Package.swift` is the dependency-version authority; an ignored local `Package.resolved` may be stale.
+- JavaScriptKit `0.64.0` is the sole declared external package dependency; `WebFoundation` is the target that directly declares its products. SwifWeb currently declares macOS 13 as its minimum platform. `Package.swift` is the durable dependency-version authority; the current validated local `Package.resolved` pins JavaScriptKit `0.64.0` at `0628da70ac182ec34adfa8731195c9c5a82ef83a` and swift-syntax `603.0.2` at `79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1`.
 - `WebFoundation/Exports.swift` re-exports JavaScriptKit, so feature targets commonly access `JSValue`, `JSObject`, and `JSClosure` through `WebFoundation`.
 - Production targets are organized as core layers (`WebFoundation`, `Events`, `DOMEvents`, `DOM`, `CSS`, `Web`) plus focused Web API and worker targets.
 - The repository currently contains `WebTests` and `ServiceWorkerTests`; current `Package.swift` declares only `WebTests`, so ServiceWorker test-source participation is not currently aligned with the manifest.
-- Production `Sources/**` currently contains 390 Swift files.
-- The browser/Wasm production path has no broad `Foundation` dependency. `Sources/Web/WebApp.swift` retains one native-only `import Foundation` guarded by `#if !arch(wasm32)`; it is excluded from the Wasm production closure.
-- Current source contains 78 direct `import FoundationEssentials` sites. `FoundationEssentials` remains allowed for concrete capabilities; the accepted full-DX size baseline intentionally preserves the current public conveniences rather than deleting them solely to collapse the Foundation runtime closure.
+- Production `Sources/**` currently contains 394 Swift files.
+- The browser/Wasm production path has no broad `Foundation` dependency. For Apple/native portability, 79 source sites now use `#if canImport(FoundationEssentials)` with a `Foundation` fallback; Wasm resolves the `FoundationEssentials` branch. `Sources/Web/WebApp.swift` also retains its separate native-only `import Foundation` guarded by `#if !arch(wasm32)`. Recovery12 compiled the full normal/manual Wasm production graph with this arrangement.
+- Current source contains 79 direct `import FoundationEssentials` sites. `FoundationEssentials` remains allowed for concrete capabilities; the accepted full-DX size baseline intentionally preserves the current public conveniences rather than deleting them solely to collapse the Foundation runtime closure.
 
 ## Canonical Development Environment
 
@@ -27,7 +27,7 @@ Durable, non-obvious current-state facts useful beyond immediate source and Git 
 - `Web` owns project-specific application composition, routing, middleware, localization, and preview support; those are SwifWeb framework facilities, not claimed browser standards.
 - The manifest contains both newer family targets such as `WorkersAPI` and compatibility/specialized targets such as `Worker`, `SharedWorker`, and `ServiceWorker`; placement changes require an explicit migration rather than assumptions from naming alone.
 - Current strict-concurrency integration has no project-owned `@unchecked Sendable`, `nonisolated(unsafe)`, or `@preconcurrency` occurrences in production `Sources/**`. Window-realm `History`, `Location`, and `Navigator` are explicitly `@MainActor`, while worker-specific location/navigation wrappers remain separate.
-- `JavaScriptError` is a transferable textual snapshot: it stores `description`, optional `message`, and optional `stack`, and intentionally retains no raw `JSValue`. JavaScriptKit remains exact `0.26.2`; dependency modernization is deferred rather than used to mask this boundary.
+- `JavaScriptError` is a transferable textual snapshot: it stores `description`, optional `message`, and optional `stack`, and intentionally retains no raw `JSValue`. JavaScriptKit is now exact `0.64.0`; the migration was independently root-caused from the Swift 6.4.3 Wasm executor incompatibility in `0.26.2`, then qualified and canonically validated before browser re-acceptance.
 - Shared `JSValuable`, `Storageable`, `AnyStorageValue` and `EventTarget` contracts are realm-neutral; Window/DOM concrete owners use Swift 6.4 isolated conformances. Worker-capable `Worker`, `SharedWorker`, `XMLHttpRequest`, `ServiceWorkerRegistration` and `ServiceWorker` are not globally MainActor. This is ownership, not a guarantee of Sendable transfer or listener-lifetime correctness.
 
 ## Maintenance Reality
